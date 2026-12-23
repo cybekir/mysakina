@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakinah 🌸 — Cycle, Prayer & Fasting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #fff6f8 0%, #f9efff 45%, #fff8f0 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: #f3cfe0;
+      --primary: #d84b8a;
+      --primary-dark: #a92d66;
+      --primary-soft: #ffe3f0;
+      --lavender: #7a5af8;
+      --lavender-soft: #ebe6ff;
+      --mint: #1f9d72;
+      --mint-soft: #dff7ee;
+      --gold: #b87b14;
+      --gold-soft: #fff3d6;
+      --text-main: #1b0d17;
+      --text-muted: #3b2435;
+      --shadow: 0 12px 30px rgba(196, 68, 127, 0.14);
+      --radius: 24px;
+      --font-latin: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-arabic: 'Noto Naskh Arabic', 'Amiri', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: var(--font-latin);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-size: 17px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 82px;
+    }
+
+    body.lang-ar {
+      font-family: var(--font-arabic);
+      font-size: 18.5px;
+      line-height: 1.72;
+    }
+
+    /* Decorative background */
+    .bg-deco {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      opacity: 0.42;
+      animation: floatSlow 10s ease-in-out infinite;
+      user-select: none;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      50% { transform: translateY(-16px) rotate(10deg) scale(1.08); }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+      overflow-x: clip;
+    }
+
+    /* Compact Top Language Switcher Bar */
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px 4px;
+      box-shadow: 0 4px 12px rgba(196, 68, 127, 0.1);
+    }
+    .lang-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover {
+      border-color: var(--primary);
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #e86ca0, #b83772);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(184, 55, 114, 0.28);
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,235,245,0.95));
+      border: 1.5px solid var(--card-border);
+      border-radius: 28px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Gentle Notification & Encouragement System */
+    .notif-banner-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .notif-banner {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff0f7 0%, #f6efff 55%, #fff9ef 100%);
+      border: 1.5px solid #f0c2da;
+      box-shadow: 0 8px 20px rgba(216, 75, 138, 0.13);
+      animation: fadeIn 0.25s ease;
+    }
+    .notif-banner.calm {
+      background: linear-gradient(135deg, #f3eeff 0%, #fff2f8 60%, #eefbf6 100%);
+      border-color: #d8c8ff;
+    }
+    .notif-banner.glow {
+      background: linear-gradient(135deg, #fff4f9 0%, #fff9e8 55%, #f4efff 100%);
+      border-color: #f3cde0;
+    }
+    .notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .notif-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid #f1c8de;
+      margin-bottom: 5px;
+    }
+    .notif-msg {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.48;
+    }
+    .notif-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notif-close:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .sparkle-card {
+      background: linear-gradient(145deg, #fff5fa 0%, #f7f2ff 50%, #fffaf0 100%);
+      border: 1.5px solid #f1c9df;
+      border-radius: 22px;
+      padding: 15px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .sparkle-deco {
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+    .sparkle-quote {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .notif-log-item {
+      background: linear-gradient(135deg, #fff8fb, #faf6ff);
+      border: 1px solid var(--card-border);
+      border-radius: 15px;
+      padding: 10px 12px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .notif-log-item span.n-ico {
+      margin-inline-end: 6px;
+    }
+
+    /* Custom Pink Floral Pop-up Notification Card */
+    .rose-popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 18, 45, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+      animation: fadeIn 0.2s ease;
+    }
+    .rose-popup-backdrop.show {
+      display: flex;
+    }
+    .rose-popup-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      text-align: center;
+      background: linear-gradient(155deg, #fff2f8 0%, #ffe6f2 48%, #fff7eb 100%);
+      border: 2px solid #f4a8cc;
+      box-shadow: 0 18px 42px rgba(214, 54, 126, 0.28);
+      animation: popSpring 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popSpring {
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .rose-popup-stars {
+      font-size: 1.25rem;
+      letter-spacing: 4px;
+      color: #e64980;
+      margin-bottom: 6px;
+    }
+    .rose-popup-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #b8296a;
+      border: 1.5px solid #f3b5d3;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .rose-popup-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+    .rose-popup-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .rose-popup-actions .btn {
+      width: 100%;
+      max-width: 240px;
+    }
+    .apk-note-box {
+      background: linear-gradient(135deg, #fff5fa, #f8f2ff);
+      border: 1.5px solid #efc5da;
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #e86ca0, #b83772);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(184, 55, 114, 0.3);
+    }
+    .btn-mint {
+      background: linear-gradient(135deg, #34b386, #1d8a64);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(29, 138, 100, 0.25);
+    }
+    .btn-lavender {
+      background: linear-gradient(135deg, #987ef7, #6b4ce6);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(107, 76, 230, 0.25);
+    }
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 0.95rem; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid .stat-card:last-child { grid-column: span 2; }
+    }
+    .stat-card {
+      border-radius: 20px;
+      padding: 14px 12px;
+      text-align: center;
+      border: 1.5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    }
+    .stat-pink { background: linear-gradient(145deg, #fff0f6, #ffe0ee); }
+    .stat-lav { background: linear-gradient(145deg, #f2eeff, #e4dcff); }
+    .stat-mint { background: linear-gradient(145deg, #eafcf5, #d5f5e8); }
+    .stat-num { font-size: 1.65rem; font-weight: 800; color: var(--text-main); line-height: 1.15; }
+    .stat-label { font-size: 0.94rem; color: var(--text-muted); margin-top: 4px; font-weight: 700; }
+
+    /* Tabs */
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Balanced Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 740px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1.2px solid var(--card-border);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 5px 6px;
+      box-shadow: 0 10px 24px rgba(169, 45, 102, 0.18);
+      z-index: 100;
+    }
+    .nav-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 7px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.18s ease;
+    }
+    .nav-btn span.ico {
+      font-size: 1.08rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .nav-btn span:not(.ico) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    @media (max-width: 520px) {
+      .bottom-nav {
+        bottom: 8px;
+        width: calc(100% - 14px);
+        gap: 2px;
+        padding: 4px 5px;
+      }
+      .nav-btn {
+        font-size: 0.78rem;
+        padding: 6px 4px;
+        gap: 2px;
+      }
+      .nav-btn span.ico {
+        font-size: 1rem;
+      }
+    }
+    @media (max-width: 380px) {
+      .nav-btn {
+        font-size: 0.73rem;
+        padding: 6px 2px;
+      }
+    }
+    body.lang-ar .nav-btn {
+      font-size: 0.9rem;
+    }
+    @media (max-width: 520px) {
+      body.lang-ar .nav-btn {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* Social Life / Etiquette Cards */
+    .social-hero {
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f6 0%, #f5eeff 55%, #fff8ee 100%);
+      border: 1.5px solid #f2c8dd;
+      border-radius: 22px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+    }
+    .social-hero h2 {
+      justify-content: center;
+      font-size: 1.22rem;
+      margin-bottom: 6px;
+    }
+    .social-hero p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .social-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 6px 16px rgba(196, 68, 127, 0.08);
+      border-inline-start: 5px solid var(--primary);
+    }
+    .social-card.lav { border-inline-start-color: var(--lavender); background: linear-gradient(145deg, #ffffff, #f8f6ff); }
+    .social-card.mint { border-inline-start-color: var(--mint); background: linear-gradient(145deg, #ffffff, #f1fcf7); }
+    .social-card.gold { border-inline-start-color: var(--gold); background: linear-gradient(145deg, #ffffff, #fffaf0); }
+    .social-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.03rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .social-card p {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .social-tag {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .social-card.lav .social-tag { background: var(--lavender-soft); color: #5437c9; }
+    .social-card.mint .social-tag { background: var(--mint-soft); color: #156e4f; }
+    .social-card.gold .social-tag { background: var(--gold-soft); color: #8c5c0c; }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: capitalize;
+    }
+    .brush-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    .brush {
+      border: 1.5px solid var(--card-border);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+    .brush.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(216, 75, 138, 0.2);
+    }
+    .cal-grid-head {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .cal-day.dragging {
+      box-shadow: 0 0 0 2px rgba(216, 75, 138, 0.28);
+    }
+    .drag-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: linear-gradient(135deg, #fff4f9, #f5f0ff);
+      border: 1px dashed #e7b5ce;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 14px;
+      border: 1.5px solid #f2dce7;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 5px 2px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 800;
+      position: relative;
+      transition: transform 0.12s ease;
+      touch-action: none;
+    }
+    .cal-day:hover { transform: none; }
+    .cal-day.empty { border: none; background: transparent; cursor: default; }
+    .cal-day.today { border: 2px solid var(--primary); box-shadow: 0 0 0 2px rgba(216,75,138,0.18); }
+    .cal-day.st-menstrues { background: #ffe3f0; border-color: #ef99bf; }
+    .cal-day.st-ramadan { background: #ebe6ff; border-color: #bba9fa; }
+    .cal-day.st-menstrues.st-ramadan { background: linear-gradient(135deg, #ffdbe9, #e4daff); border-color: #d84b8a; }
+    .cal-day.st-jeune { background: #dff7ee; border-color: #7ad7b4; }
+    .cal-day.st-rattrape { background: #fff3d6; border-color: #edc569; }
+    .cal-day.st-istihada { background: #ffece2; border-color: #f3b18f; }
+    .day-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1px;
+      font-size: 0.95rem;
+      margin-top: 2px;
+      line-height: 1;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+    .month-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .month-summary { grid-template-columns: 1fr; }
+    }
+    .ms-item {
+      background: #fff8fb;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ms-item strong { color: var(--primary-dark); font-size: 1.05rem; }
+
+    /* Progress bar */
+    .progress-wrap {
+      background: #f3e2eb;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #27ad7e, #d84b8a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Checklist & Guide */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fff8fb;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.done { opacity: 0.72; text-decoration: line-through; background: #eefbf5; }
+
+    .guide-box {
+      background: #fff8fb;
+      border-inline-start: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+      line-height: 1.58;
+    }
+    .guide-box.lav { border-inline-start-color: var(--lavender); background: #f7f5ff; }
+    .guide-box.mint { border-inline-start-color: var(--mint); background: #effbf6; }
+    .guide-box.gold { border-inline-start-color: var(--gold); background: #fffaf0; }
+
+    /* Inputs */
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    input[type="number"] {
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #fff;
+      width: 110px;
+    }
+    .alert-pair-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .alert-field-box {
+      background: #fff8fb;
+      border: 1.5px solid var(--card-border);
+      border-radius: 16px;
+      padding: 10px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .alert-field-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+    .num-j-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 12px;
+      padding: 4px 10px;
+      min-width: 78px;
+      max-width: 100%;
+    }
+    .num-j-wrap input[type="number"] {
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      width: 44px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      -moz-appearance: textfield;
+    }
+    .num-j-wrap input[type="number"]::-webkit-outer-spin-button,
+    .num-j-wrap input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .num-j-suffix {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      user-select: none;
+    }
+
+    /* Dhikr counter */
+    .dhikr-box {
+      text-align: center;
+      padding: 14px;
+      background: linear-gradient(145deg, #fff5fa, #f3eeff);
+      border-radius: 18px;
+      border: 1.5px dashed #dfaec7;
+    }
+    .dhikr-count {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 6px 0;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hist-item {
+      background: #fff8fb;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.96rem;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .badge-pink { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-mint { background: var(--mint-soft); color: #156e4f; }
+      .app-footer {
+      text-align: center;
+      margin-top: 18px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--lavender);
+      opacity: 0.95;
+    }
+    .footer-contact-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+      color: var(--lavender);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .footer-contact-link svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .footer-contact-link:hover {
+      color: var(--primary-dark);
+    }
+    .alert-validate-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .alert-status-pill {
+      display: inline-block;
+      max-width: 100%;
+      margin-top: 6px;
+      padding: 6px 12px;
+      border-radius: 16px;
+      background: var(--mint-soft);
+      color: #156e4f;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+      word-break: break-word;
+    }
+    #tab-cal .card,
+    #calGrid,
+    #calGrid .cal-day {
+      max-width: 100%;
+      min-width: 0;
+    }
+    #calGrid .cal-day,
+    #calGrid .cal-day.dragging {
+      transform: none !important;
+      zoom: 1 !important;
+    }
+    .cal-day.st-non-jeune { background: #fff8e6; border-color: #f3d27a; }
+
+    .home-recap-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+    .home-recap-row .stat-card {
+      grid-column: auto !important;
+    }
+
+    .cycle-forecast-card {
+      text-align: center;
+    }
+    .cycle-forecast-card h2 {
+      justify-content: center;
+    }
+    .cycle-forecast-body {
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    /* Visual Ghusl & Wudu Cards (no checkboxes) */
+    .ritual-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ritual-step-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff9fc, #f9f5ff);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 4px 12px rgba(196, 68, 127, 0.06);
+    }
+    .ritual-step-card.alt-mint {
+      background: linear-gradient(145deg, #f5fcf9, #fff9fc);
+    }
+    .ritual-step-card.alt-gold {
+      background: linear-gradient(145deg, #fffaf0, #fff6fa);
+    }
+    .ritual-illus {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #f0cde0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(216, 75, 138, 0.08);
+    }
+    .ritual-illus svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+    .ritual-step-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .ritual-step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+    .ritual-step-text {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .wudu-subcard {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #efc8dc;
+    }
+    .wudu-subcard-head h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wudu-subcard-head p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .wudu-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .wudu-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #f2d5e4;
+    }
+    .wudu-mini-card .ritual-illus {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+    .wudu-mini-card .ritual-illus svg {
+      width: 32px;
+      height: 32px;
+    }
+    .wudu-mini-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+    .wudu-mini-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .cycle-date-pink {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+  
+    .ritual-illus.is-clickable {
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .ritual-illus.is-clickable:hover {
+      transform: scale(1.06);
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(216, 75, 138, 0.22);
+    }
+    .ritual-illus.is-clickable:active {
+      transform: scale(0.95);
+    }
+    .rose-popup-illus-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 12px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #ffffff 0%, #fff4fa 55%, #f6f0ff 100%);
+      border: 2px solid #f2b7d3;
+      box-shadow: 0 10px 24px rgba(216, 75, 138, 0.18);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .rose-popup-illus-wrap.show {
+      display: flex;
+    }
+    .rose-popup-illus-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .rose-popup-step-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+  
+    /* --- Bannière de mise à jour automatique --- */
+    #updateBanner {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff5f8 0%, #ffe8f0 100%);
+      border: 1.5px solid #f3b6cb;
+      box-shadow: 0 10px 28px rgba(176, 62, 108, 0.22);
+      color: #4d2236;
+      font-family: inherit;
+      animation: updateBannerSlide 0.35s ease-out;
+    }
+    #updateBanner.show {
+      display: flex;
+    }
+    @keyframes updateBannerSlide {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .update-banner-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .update-banner-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .update-banner-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #9e2a5b;
+      margin-bottom: 2px;
+    }
+    .update-banner-notes {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #6b3850;
+      word-wrap: break-word;
+    }
+    .update-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .update-banner-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d84b83, #b92d65);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(185, 45, 101, 0.28);
+    }
+    .update-banner-close {
+      background: transparent;
+      border: none;
+      color: #8c4f69;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .update-banner-close:hover {
+      background: rgba(185, 45, 101, 0.08);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Custom Pink Floral Pop-up Card -->
+  <div class="rose-popup-backdrop" id="rosePopupBackdrop" onclick="closeRosePopup(event)">
+    <div class="rose-popup-card" onclick="event.stopPropagation()">
+      <div class="rose-popup-stars">🌸 💖 🩷 🌸</div>
+      <div class="rose-popup-illus-wrap" id="rosePopupIllus"></div>
+      <div class="rose-popup-step-title" id="rosePopupStepTitle" style="display:none;"></div>
+      
+      <div class="rose-popup-text" id="rosePopupText"></div>
+      <div class="rose-popup-actions">
+        <button class="btn btn-primary btn-sm" id="rosePopupNextBtn" onclick="cycleEncouragement(true)">💖 Autre mot doux</button>
+        <button class="btn btn-soft btn-sm" id="rosePopupCloseBtn" onclick="hideRosePopup()">🌸 Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating decorations -->
+  <div class="bg-deco" id="bgDeco"></div>
+
+  <div class="app-container">
+    <!-- Top Language Switcher -->
+    <div class="lang-bar" role="group" aria-label="Language selector">
+      <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">🇫🇷 Français</button>
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">🇸🇦 العربية</button>
+    </div>
+
+    <header>
+      <h1 id="appTitle">🌸 Sakinah ✨</h1>
+      <p id="appSubtitle">Votre compagnon doux et privé pour suivre votre cycle, vos prières et vos jeûnes 🌙💖</p>
+    </header>
+
+    <!-- HOME -->
+    <section id="tab-home" class="section active">
+      <div class="notif-banner-wrap" id="homeNotifBanners" style="display:none;"></div>
+
+      <div class="card" style="text-align:center;">
+        <h2 style="justify-content:center;" id="todayCardTitle">🌺 Suivi du jour</h2>
+        <p id="todayText" style="color:var(--text-muted); font-size:0.96rem; font-weight:600; margin-bottom:12px;"></p>
+        <style>
+          .today-actions-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+          }
+          .today-actions-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+          }
+          .btn-gold-rattrape {
+            background: linear-gradient(135deg, #ffd447, #e6a800);
+            color: #2b1a00;
+            box-shadow: 0 6px 16px rgba(214, 158, 0, 0.28);
+          }
+          .btn-gold-rattrape.is-saved {
+            background: linear-gradient(135deg, #ffe270, #d49600);
+            color: #211300;
+            box-shadow: 0 0 0 2px rgba(214, 158, 0, 0.35), 0 6px 16px rgba(214, 158, 0, 0.28);
+          }
+        </style>
+        <div class="today-actions-stack">
+          <div class="today-actions-top">
+            <button id="toggleTodayPeriod" class="btn btn-primary" onclick="toggleToday('menstrues')">🌸 Début des menstrues</button>
+            <button id="toggleTodayFast" class="btn btn-mint" onclick="toggleToday('jeune')">🤲 Jeûne accompli</button>
+          </div>
+          <button id="toggleTodayRattrape" class="btn btn-gold-rattrape" onclick="toggleToday('rattrape')">⭐ Jeûne rattrapé</button>
+        </div>
+      </div>
+
+      <div class="home-recap-row">
+        <div class="stat-card stat-pink">
+          <div class="stat-num" id="homeRecapMenstrues">0</div>
+          <div class="stat-label" id="homeRecapMenstruesLabel">🌸 Jours non jeûnés (Hayd)</div>
+        </div>
+        <div class="stat-card stat-mint">
+          <div class="stat-num" id="homeRecapJeune">0</div>
+          <div class="stat-label" id="homeRecapJeuneLabel">💚 Jours jeûnés</div>
+        </div>
+        <div class="stat-card stat-lav">
+          <div class="stat-num" id="homeRecapRamadan">0</div>
+          <div class="stat-label" id="homeRecapRamadanLabel">🌙 Jours de Ramadan</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(145deg, #fff8e6, #ffefc2);">
+          <div class="stat-num" id="homeRecapRattrape">0</div>
+          <div class="stat-label" id="homeRecapRattrapeLabel">⭐ Jours rattrapés</div>
+        </div>
+      </div>
+
+      <div class="card cycle-forecast-card">
+        <h2 id="nextCycleTitle">✨ Prévision du prochain cycle</h2>
+        <p id="nextCycleInfo" class="cycle-forecast-body"></p>
+      </div>
+
+      <div class="sparkle-card">
+        <div class="sparkle-deco">🌸 ✨ 💖 🌷 ✨ 🌸</div>
+        <h2 style="justify-content:center; margin-bottom:6px;" id="encourageCardTitle">✨ Douce pensée & encouragement 💖</h2>
+        <p class="sparkle-quote" id="encourageMessage"></p>
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button id="btnNewEncourage" class="btn btn-primary btn-sm" onclick="cycleEncouragement()">💖 Nouveau message ✨</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="notifCenterTitle">Programmer une alerte</h2>
+        <p id="notifCenterDesc" style="font-size:0.95rem; font-weight:600; color:var(--text-muted); margin-bottom:10px;"></p>
+        <style>
+          .custom-j-picker-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            width: 100%;
+          }
+          .custom-num-box {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1.5px solid var(--card-border);
+            border-radius: 12px;
+            padding: 6px 12px;
+            min-width: 72px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            box-shadow: 0 2px 6px rgba(196, 68, 127, 0.06);
+            transition: border-color 0.15s ease, transform 0.12s ease;
+          }
+          .custom-num-box:active {
+            transform: scale(0.97);
+          }
+          .custom-num-box.open {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(216, 75, 138, 0.16);
+          }
+          .custom-num-arrow {
+            font-size: 0.75rem;
+            color: var(--primary-dark);
+            line-height: 1;
+          }
+          .big-outside-j {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            line-height: 1;
+            user-select: none;
+          }
+          .mini-num-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            border: 1.5px solid #e8b4ce;
+            border-radius: 14px;
+            padding: 6px;
+            box-shadow: 0 10px 24px rgba(169, 45, 102, 0.2);
+            z-index: 60;
+            width: 146px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+          }
+          .mini-num-popover.show {
+            display: grid;
+          }
+          .mini-num-opt {
+            border: 1px solid #f3d5e4;
+            background: #fff7fb;
+            color: var(--text-main);
+            border-radius: 9px;
+            padding: 6px 0;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+          }
+          .mini-num-opt:hover {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+          }
+          .mini-num-opt.selected {
+            background: linear-gradient(135deg, #e86ca0, #b83772);
+            color: #ffffff;
+            border-color: transparent;
+          }
+        </style>
+        <div class="alert-pair-row">
+          <div class="alert-field-box">
+            <label for="notifLeadTrigger" id="notifLeadLabel" class="alert-field-label"></label>
+            <div class="custom-j-picker-row">
+              <button type="button" id="notifLeadTrigger" class="custom-num-box" onclick="toggleMiniNumMenu('lead', event)">
+                <span id="notifLeadDays">0</span>
+                <span class="custom-num-arrow">▼</span>
+              </button>
+              <span class="big-outside-j" id="notifLeadSuffix">j</span>
+              <div id="miniNumMenu-lead" class="mini-num-popover" role="listbox" aria-label="0 to 7"></div>
+            </div>
+          </div>
+          <div class="alert-field-box">
+            <label for="notifEndLeadTrigger" id="notifEndLeadLabel" class="alert-field-label"></label>
+            <div class="custom-j-picker-row">
+              <button type="button" id="notifEndLeadTrigger" class="custom-num-box" onclick="toggleMiniNumMenu('end', event)">
+                <span id="notifEndLeadDays">0</span>
+                <span class="custom-num-arrow">▼</span>
+              </button>
+              <span class="big-outside-j" id="notifEndLeadSuffix">j</span>
+              <div id="miniNumMenu-end" class="mini-num-popover" role="listbox" aria-label="0 to 7"></div>
+            </div>
+          </div>
+        </div>
+        <div class="alert-validate-row">
+          <button id="btnValidateAlert" class="btn btn-primary btn-sm" onclick="validateAlertSettings()">✅ Valider</button>
+        </div>
+        <div id="alertSavedBadgeWrap" style="text-align:center;"></div>
+        
+      </div>
+
+      <div class="card">
+        <h2 id="dhikrTitle">💖 Pensée & Adoration sans prière</h2>
+        <p id="dhikrIntro" style="font-size:0.95rem; color:var(--text-muted); margin-bottom:10px;">
+          Pendant les menstrues, la femme reste très proche d'Allah par le Dhikr, les invocations (Du'a), la lecture de traductions et l'aumône.
+        </p>
+        <div class="dhikr-box">
+          <div id="dhikrPhrase" style="font-weight:800; color:var(--lavender); font-size:1.1rem;"></div>
+          <div class="dhikr-count" id="dhikrCount">0</div>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <button id="btnAddDhikr" class="btn btn-lavender btn-sm" onclick="addDhikr()">+1 Dhikr 🌸</button>
+            <button id="btnNextDhikr" class="btn btn-soft btn-sm" onclick="nextDhikr()">Changer</button>
+            <button id="btnResetDhikr" class="btn btn-soft btn-sm" onclick="resetDhikr()">Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="tab-cal" class="section">
+      <div class="card">
+        <div class="cal-header">
+          <button class="btn btn-soft btn-sm" onclick="changeMonth(-1)">◀</button>
+          <div class="cal-title" id="calTitle"></div>
+          <button class="btn btn-soft btn-sm" onclick="changeMonth(1)">▶</button>
+        </div>
+
+        <div class="brush-bar" id="brushBar">
+          <button class="brush active" data-brush="menstrues" onclick="setBrush('menstrues')"></button>
+          <button class="brush" data-brush="jeune" onclick="setBrush('jeune')"></button>
+          <button class="brush" data-brush="non_jeune" onclick="setBrush('non_jeune')"></button>
+          <button class="brush" data-brush="rattrape" onclick="setBrush('rattrape')"></button>
+          <button class="brush" data-brush="clear" onclick="setBrush('clear')"></button>
+        </div>
+
+
+
+        <div class="drag-hint" id="calDragHint">👆 Glissez votre doigt sur plusieurs jours pour les sélectionner rapidement ✨</div>
+        <div class="cal-grid-head" id="calWeekdays"></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="legend" id="calLegend"></div>
+        <div class="month-summary" id="monthSummary"></div>
+      </div>
+    </section>
+
+    <!-- FASTING & QADA -->
+    <section id="tab-qada" class="section">
+      <div class="card">
+        <h2 id="qadaTitle">🌙 Suivi de mes jeûnes à rattraper</h2>
+        <p id="qadaDesc" style="font-size:0.95rem; color:var(--text-muted); margin-bottom:8px;"></p>
+
+        <div class="progress-wrap">
+          <div class="progress-fill" id="qadaBar" style="width:0%"></div>
+        </div>
+        <p id="qadaText" style="font-size:0.98rem; font-weight:800; text-align:center; margin-bottom:14px;"></p>
+
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button id="btnPlusQada" class="btn btn-mint btn-sm" onclick="adjustManualMadeUp(1)">+1 jour rattrapé</button>
+          <button id="btnMinusQada" class="btn btn-soft btn-sm" onclick="adjustManualMadeUp(-1)">-1 jour</button>
+        </div>
+
+        <div class="form-row">
+          <label for="oldQadaInput" id="oldQadaLabel" style="font-size:0.95rem; font-weight:700;">Jours restants d'années précédentes :</label>
+          <input type="number" id="oldQadaInput" min="0" value="0" onchange="saveSettings()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="historyTitle">📅 Historique de vos cycles</h2>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- GUIDE & FAQ -->
+    <section id="tab-guide" class="section">
+      <div class="card">
+        <h2 id="ghuslTitle">🛁 Rappel des grandes ablutions (ghusl)</h2>
+        <p id="ghuslDesc" style="font-size:0.94rem; color:var(--text-muted); margin-bottom:12px;"></p>
+        <div class="ritual-steps-list" id="ghuslStepsList"></div>
+
+        <div class="wudu-subcard">
+          <div class="wudu-subcard-head">
+            <h3 id="wuduTitle">💧 Rappel des petites ablutions (wudu)</h3>
+            <p id="wuduDesc"></p>
+          </div>
+          <div class="wudu-steps-grid" id="wuduStepsList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="markersTitle" style="font-size:0.98rem; white-space:nowrap;">📖 Repères religieux pour les femmes</h2>
+        <div id="markersList"></div>
+      </div>
+
+      <div class="card">
+        <div class="social-hero" style="margin-bottom:12px;">
+          <h2 id="socialTitle">💐 Règles de la femme musulmane (Vie sociale)</h2>
+          <p id="socialSubtitle">Repères doux et élégants sur la tenue, la pudeur, le parfum, le maquillage et la vie quotidienne.</p>
+        </div>
+        <div class="social-grid" id="socialList"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="faqTitle">❓ FAQ complète des femmes</h2>
+        <p id="faqSubtitle" style="font-size:0.95rem; color:var(--text-muted); margin-bottom:12px;"></p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="faqFilters">
+          <button class="brush active" data-faq="all" onclick="filterFaq('all', this)"></button>
+          <button class="brush" data-faq="menstrues" onclick="filterFaq('menstrues', this)"></button>
+          <button class="brush" data-faq="accouchement" onclick="filterFaq('accouchement', this)"></button>
+          <button class="brush" data-faq="intimite" onclick="filterFaq('intimite', this)"></button>
+        </div>
+
+        <div id="faqList"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="settingsTitle">⚙️ Paramètres & Confidentialité</h2>
+        <div class="form-row">
+          <label for="cycleLen" id="cycleLenLabel" style="flex:1 1 170px; font-size:0.95rem; font-weight:700;"></label>
+          <input type="number" id="cycleLen" min="20" max="45" value="28" onchange="saveSettings()" />
+        </div>
+        <div class="form-row">
+          <label for="periodLen" id="periodLenLabel" style="flex:1 1 170px; font-size:0.95rem; font-weight:700;"></label>
+          <input type="number" id="periodLen" min="2" max="15" value="6" onchange="saveSettings()" />
+        </div>
+        <p id="privacyNote" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;"></p>
+        <button id="btnClearData" class="btn btn-soft btn-sm" onclick="clearAllData()">🗑️ Tout effacer</button>
+      </div>
+    </section>
+
+    <footer class="app-footer" id="appFooter">
+      <div>Sakina • 1.1.63</div>
+      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.63" aria-label="Envoyer un e-mail à propos de l'application Sakina" title="Envoyer un e-mail à propos de l'application Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
+    </footer>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-home" onclick="switchTab('tab-home', this)">
+      <span class="ico">🏡</span><span id="navHome">Accueil</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-cal" onclick="switchTab('tab-cal', this)">
+      <span class="ico">📅</span><span id="navCal">Calendrier</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-qada" onclick="switchTab('tab-qada', this)">
+      <span class="ico">🌙</span><span id="navQada">Jeûne & Qada</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-guide" onclick="switchTab('tab-guide', this)">
+      <span class="ico">📖</span><span id="navGuide">Guide & FAQ</span>
+    </button>
+  </nav>
+
+  <script>
+    // --- Configuration mise à jour automatique ---
+    const CURRENT_VERSION_CODE = 1;
+    const UPDATE_VERSION_URL = "https://mon-site.pages.dev/version.json";
+
+    const STORAGE_KEY = 'sakinah_app_data_v19';
+    const DEFAULT_STATE = {
+      lang: 'fr',
+      days: {},
+      cycleLen: 28,
+      periodLen: 6,
+      oldQada: 0,
+      manualMadeUp: 0,
+      dhikrCount: 0,
+      dhikrIdx: 0,
+      ghuslDone: [false, false, false, false, false],
+      notifLeadDays: 0,
+      notifEndLeadDays: 0,
+      encourageIdx: 0,
+      dismissedNotifs: []
+    };
+
+    const TRANSLATIONS = {
+      fr: {
+        locale: 'fr-FR',
+        dir: 'ltr',
+        title: '🌸 Sakinah ✨',
+        subtitle: 'Votre compagnon doux et privé pour suivre votre cycle, vos prières et vos jeûnes 🌙💖',
+        navHome: 'Accueil',
+        navCal: 'Calendrier',
+        navQada: 'Jeûne & Qada',
+        navGuide: 'Guide & FAQ',
+        socialTitle: '💐 Règles de la femme musulmane (Vie sociale)',
+        socialSubtitle: 'Repères doux et élégants sur la tenue, la pudeur, le parfum, le maquillage et la vie quotidienne.',
+        socialItems: [
+          {
+            cls: '',
+            ico: '👗',
+            title: 'La tenue pudique (Hijab / Jilbab / Abaya)',
+            text: 'À l’extérieur ou devant des hommes non-mahram, les vêtements doivent couvrir le corps de façon ample, opaque (non transparente) et non moulante, afin de préserver la pudeur sans attirer le regard.',
+            tag: 'Tenue & pudeur'
+          },
+          {
+            cls: 'lav',
+            ico: '🌸',
+            title: 'Le parfum à l’extérieur',
+            text: 'La femme musulmane évite de porter un parfum fort ou perceptible en sortant dehors devant des hommes étrangers. En revanche, elle peut se parfumer librement chez elle, pour elle-même ou pour son époux.',
+            tag: 'Parfum • Maison ✓'
+          },
+          {
+            cls: 'gold',
+            ico: '💄',
+            title: 'Le maquillage & les ornements',
+            text: 'Le maquillage apparent (Tabarruj) et les bijoux voyants ne sont pas portés à l’extérieur devant des hommes non-mahram. À la maison ou entre femmes / famille proche (mahram), elle peut se maquiller et se faire belle librement.',
+            tag: 'Beauté • Chez soi ✓'
+          },
+          {
+            cls: 'mint',
+            ico: '🏡',
+            title: 'La liberté et l’épanouissement chez soi',
+            text: 'Dans son foyer, la femme musulmane est pleinement libre de porter les vêtements qu’elle aime, de se coiffer, de se parfumer et de se maquiller pour son bien-être et sa vie conjugale.',
+            tag: 'Chez soi'
+          },
+          {
+            cls: '',
+            ico: '👀',
+            title: 'La pudeur du regard et de la parole',
+            text: 'Dans les échanges sociaux, on privilégie une attitude digne et respectueuse : baisser le regard, garder une parole claire, posée et courtoise, et préserver des limites saines dans les discussions.',
+            tag: 'Comportement'
+          },
+          {
+            cls: 'lav',
+            ico: '🤝',
+            title: 'La mixité et les limites relationnelles',
+            text: 'On évite l’isolement (Khalwa) avec un homme non-mahram et on veille au respect des convenances islamiques dans les rencontres, les sorties et les relations professionnelles ou numériques.',
+            tag: 'Vie sociale'
+          },
+          {
+            cls: 'gold',
+            ico: '✨',
+            title: 'La voix et la posture',
+            text: 'À l’extérieur, la femme garde une posture posée et une voix naturelle, ferme et bienveillante, sans chercher à séduire ni à attirer l’attention inutilement.',
+            tag: 'Élégance & dignité'
+          },
+          {
+            cls: 'mint',
+            ico: '🧴',
+            title: 'La propreté et le soin de soi',
+            text: 'L’islam encourage fortement l’hygiène, la propreté des vêtements et le soin de son corps. Prendre soin de soi est un acte positif et valorisé dans le respect des règles de pudeur.',
+            tag: 'Soin & bien-être'
+          }
+        ],
+        encourageCardTitle: 'Douces pensées',
+        btnNewEncourage: '💖 Autre mot doux ✨',
+        notifCenterTitle: 'Programmer une alerte',
+        notifCenterDesc: 'Choisissez combien de jours avant le début et avant la fin de vos menstrues vous souhaitez être alertée.',
+        notifLeadLabel: 'Jours avant début',
+        notifEndLeadLabel: 'Jours avant fin',
+        btnValidateAlert: '✅ Valider',
+        alertSavedMsg: (b, e) => `${b}${Number(b) > 1 ? 'js' : 'j'} avant début • ${e}${Number(e) > 1 ? 'js' : 'j'} avant fin`,
+        dayUnitShort: 'J',
+        popupCloseBtn: '🌸 Fermer',
+        popupNextBtn: '💖 Autre mot doux',
+        badgeUpcoming: '🌸 Compte à rebours',
+        badgeEnding: '✨ Bientôt la fin',
+        badgeEncourage: '💖 Mot doux',
+        notifUpcoming: (days) =>
+          `Il reste <strong>${days} ${Number(days) > 1 ? 'js' : 'j'}</strong> avant les menstrues, courage ça va bien se passer 💖`,
+        notifEnding: (days) =>
+          `Il reste <strong>${days} ${Number(days) > 1 ? 'js' : 'j'}</strong>, c’est bientôt la fin 🌸💖`,
+        notifEndingPlain: (days) =>
+          `Il reste ${days} ${Number(days) > 1 ? 'js' : 'j'}, c’est bientôt la fin 🌸💖`,
+        encouragements: [
+          '🌸 ✨ Chaque petit Dhikr est une fleur posée dans ton cœur. Même sans prière, tu restes proche d’Allah et aimée de Lui 💖🌷',
+          '💖 ⭐ Repose-toi en douceur : faire des invocations (Du’a), remercier Allah et sourire avec bonté sont de magnifiques adorations 🌸✨',
+          '🌷 ✨ Un peu de fatigue ? Respire, souris et dis « SubhanAllah wa bihamdih » : ton cœur s’apaise et tes bonnes actions grandissent 💖🌸',
+          '🌙 💖 En dehors des menstrues comme pendant, chaque pas vers le bien, chaque aumône et chaque invocation compte auprès d’Allah ✨🌸',
+          '✨ 🌸 Tu es précieuse et lumineuse : prends soin de ton corps, élève une douce invocation et garde confiance en la miséricorde d’Allah 💖🌷'
+        ],
+        todayCardTitle: '🌺 Suivi du jour',
+        periodStart: '🌸 Début des menstrues',
+        periodRemove: '🌸 Retirer menstrues aujourd’hui',
+        fastDone: '🤲 Jeûne accompli',
+        fastSaved: '💚 Jeûne enregistré',
+        rattrapeDone: '⭐ Jeûne rattrapé',
+        rattrapeSaved: '⭐ Jeûne rattrapé enregistré',
+        statPrayersLabel: 'Prières dispensées (total)',
+        statQadaLabel: 'Jours de jeûne à rattraper',
+        statFastedLabel: 'Jours jeûnés (mois)',
+        statRamadanMonthLabel: 'Jours de Ramadan (mois)',
+        nextCycleTitle: '✨ Prévision du prochain cycle',
+        noCycleYet: 'Marquez vos premiers jours de menstrues dans le <strong>Calendrier</strong> ou sur le bouton ci-dessus pour estimer votre prochain cycle 🌸.',
+        nextCycleText: (start, days, nextFmt, len) => {
+          const dayLabel = days > 1 ? `${days} jours marqués` : `1 jour marqué`;
+          const lenLabel = len > 1 ? `${len}js` : `${len}j`;
+          return `Dernier cycle : <strong>${start}</strong><br>(${dayLabel})<br>Prochain cycle : vers le <strong>${nextFmt}</strong> (cycle de ${lenLabel})`;
+        },
+        dhikrTitle: '💖 Pensée & Adoration sans prière',
+        dhikrIntro: "Pendant les menstrues, la femme reste très proche d'Allah par le Dhikr, les invocations (Du'a), la lecture de traductions et l'aumône.",
+        btnAddDhikr: '+1 Dhikr 🌸',
+        btnNextDhikr: 'Changer',
+        btnResetDhikr: 'Réinitialiser',
+        dhikrs: [
+          'SubhanAllah wa bihamdih ✨',
+          'Alhamdulillah 🌸',
+          'Allahu Akbar 🌙',
+          'Astaghfirullah al-Azim 💖',
+          'La ilaha illAllah 🤍'
+        ],
+        brushes: {
+          menstrues: '🌸 Menstrues',
+          jeune: '💚 Jour jeûné',
+          non_jeune: '🌙 Jour non jeûné',
+          rattrape: '⭐ Jeûne rattrapé',
+          clear: '🧽 Effacer'
+        },
+        dragHint: '👆 Glissez votre doigt sur plusieurs jours pour les sélectionner d’un coup ✨',
+        markWholeMonthRamadan: '🌙 Marquer tout le mois en Jour non jeûné',
+        weekdays: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+        legend: [
+          '🌸 Menstrues',
+          '💚 Jour jeûné',
+          '🌙 Jour non jeûné',
+          '⭐ Jeûne rattrapé'
+        ],
+        msMenstrues: '🌸 Menstrues',
+        msJeune: '💚 Jour jeûné',
+        msRamadan: '🌙 Jour non jeûné',
+        msRattrape: '⭐ Jeûne rattrapé',
+        qadaTitle: '🌙 Suivi de mes jeûnes à rattraper',
+        qadaDesc: 'Chaque jour marqué à la fois <strong>🌸 Menstrues</strong> et <strong>🌙 Ramadan</strong> s’ajoute automatiquement à vos jours à rattraper.',
+        qadaText: (made, due, left) => `${made} rattrapé(s) sur ${due} • Restant : ${left} ${Number(left) > 1 ? 'js' : 'j'}`,
+        btnPlusQada: '+1 jour rattrapé',
+        btnMinusQada: '-1 jour',
+        oldQadaLabel: "Jours restants d'années précédentes :",
+        historyTitle: '📅 Historique de vos cycles',
+        noHistory: 'Aucun cycle enregistré pour le moment.',
+        dayShort: 'j',
+        prayersShort: 'prières',
+        ghuslTitle: '🛁 Rappel des grandes ablutions (ghusl)',
+        ghuslDesc: 'Repères simples et visuels pour se rappeler l’ordre du Ghusl à la fin du cycle.',
+        ghuslSteps: [
+          { badge: 'Étape 1', cls: '', icon: 'niyyah', text: 'Formuler l’intention (Niyyah) dans son cœur de se purifier pour la prière.' },
+          { badge: 'Étape 2', cls: 'alt-mint', icon: 'bismillah', text: 'Dire « Bismillah » et laver les deux mains 3 fois.' },
+          { badge: 'Étape 3', cls: 'alt-gold', icon: 'cleanse', text: 'Nettoyer les parties intimes et retirer toute trace.' },
+          { badge: 'Étape 4', cls: '', icon: 'wudu', text: 'Accomplir les petites ablutions (Wudu) comme pour la prière.' },
+          { badge: 'Étape 5', cls: 'alt-mint', icon: 'pour_body', text: 'Verser l’eau sur la tête (en atteignant la racine des cheveux), puis sur tout le corps : côté droit puis côté gauche.' }
+        ],
+        wuduTitle: '💧 Rappel des petites ablutions (wudu)',
+        wuduDesc: 'Petit rappel clair des étapes essentielles du Wudu au quotidien :',
+        wuduSteps: [
+          { icon: 'niyyah', title: '1. Intention & « Bismillah »', sub: 'Formuler l’intention dans le cœur et dire Bismillah.' },
+          { icon: 'hands', title: '2. Laver les mains (3 fois)', sub: 'Laver chaque main jusqu’aux poignets.' },
+          { icon: 'mouth_nose', title: '3. Bouche et narines (3 fois)', sub: 'Rincer la bouche et aspirer/rejeter l’eau doucement.' },
+          { icon: 'face', title: '4. Laver le visage (3 fois)', sub: 'De la racine des cheveux au menton et d’une oreille à l’autre.' },
+          { icon: 'arms', title: '5. Laver les bras jusqu’aux coudes (3 fois)', sub: 'Commencer par le bras droit, puis le gauche.' },
+          { icon: 'head', title: '6. Passer l’eau sur la tête et les oreilles (1 fois)', sub: 'Essuyer la tête d’avant en arrière puis l’intérieur/extérieur des oreilles.' },
+          { icon: 'feet', title: '7. Laver les pieds jusqu’aux chevilles (3 fois)', sub: 'Commencer par le pied droit, puis le gauche.' }
+        ],
+        markersTitle: '📖 Repères religieux pour les femmes',
+        markers: [
+          { cls: '', html: '<strong>🌸 Les menstrues (Hayd) :</strong><br />La prière et le jeûne sont suspendus. Les prières manquées ne sont <strong>pas</strong> à rattraper. Seuls les jours de jeûne du Ramadan sont à rattraper (Qada) avant le Ramadan suivant.' },
+          { cls: 'lav', html: "<strong>🧡 L'Istihada (saignement hors cycle) :</strong><br />Si un saignement continue au-delà de votre durée habituelle / limite (souvent 10 à 15 jours selon les écoles), il s'agit d'Istihada : la prière et le jeûne restent obligatoires en renouvelant les ablutions (Wudu) à chaque heure de prière." },
+          { cls: 'mint', html: "<strong>✨ Le signe de pureté (Tuhr) :</strong><br />Le cycle prend fin dès l'apparition de la perte blanche (<em>Qassa Bayda'</em>) ou de la sécheresse complète. Il convient alors de faire le <strong>Ghusl</strong> pour reprendre la prière." },
+          { cls: 'gold', html: "<strong>🤲 Ce qui reste recommandé pendant le cycle :</strong><br />Dhikr, Istighfar, invocations (Du'a), écoute du Coran, lecture de traductions ou de livres de spiritualité, et aumône (Sadaqa)." }
+        ],
+        faqTitle: '❓ FAQ complète des femmes (Menstrues, Accouchement & Rapport conjugal)',
+        faqSubtitle: 'Réponses claires aux questions fréquentes pour pratiquer sereinement (consultez un imam ou votre école juridique pour les cas particuliers).',
+        faqCats: {
+          all: 'Toutes',
+          menstrues: '🌸 Menstrues (Hayd)',
+          accouchement: '🤱 Accouchement (Nifas)',
+          intimite: '💑 Rapport conjugal (Janaba)'
+        },
+        faqs: [
+          { cat: 'menstrues', cls: '', q: '1. Dois-je rattraper les prières manquées pendant mes règles ?', a: 'Non. Les prières manquées durant les menstrues sont dispensées de rattrapage, contrairement aux jours de jeûne du Ramadan qui doivent être rattrapés (Qada).' },
+          { cat: 'menstrues', cls: 'lav', q: "2. Comment savoir si un saignement est des règles (Hayd) ou de l'Istihada ?", a: "Le sang des règles correspond à votre cycle habituel ; un saignement continu au-delà de la durée habituelle ou limite (souvent 10 à 15 jours selon les écoles) relève de l'Istihada : prière et jeûne restent obligatoires en renouvelant le Wudu pour chaque prière." },
+          { cat: 'menstrues', cls: 'mint', q: '3. Quand reprend-on la prière et le jeûne à la fin des règles ?', a: "Dès l'apparition du signe de pureté (perte blanche / Qassa Bayda' ou sécheresse complète), il faut accomplir le Ghusl pour reprendre la prière et le jeûne." },
+          { cat: 'menstrues', cls: 'gold', q: '4. Puis-je faire du Dhikr, invoquer ou écouter le Coran pendant mes règles ?', a: "Oui, le Dhikr, les invocations (Du'a), l'Istighfar et l'aumône sont vivement recommandés. Pour la lecture/récitation du Coran, suivez l'avis de votre école juridique ou d'un savant de confiance." },
+          { cat: 'menstrues', cls: '', q: '5. Les pertes jaunâtres ou brunâtres comptent-elles comme des règles ?', a: 'Lorsqu’elles surviennent dans la continuité des règles ou avant le signe de pureté, beaucoup de savants les rattachent aux menstrues ; après la pureté constatée et le Ghusl, elles ne comptent généralement plus comme des règles.' },
+          { cat: 'accouchement', cls: 'lav', q: "6. Quelles sont les règles après l'accouchement (Nifas / lochies) ?", a: 'Tant que les saignements des lochies (Nifas) sont présents, la prière, le jeûne et les rapports conjugaux sont suspendus. Les prières ne se rattrapent pas, mais les jours de Ramadan manqués doivent être rattrapés.' },
+          { cat: 'accouchement', cls: 'mint', q: "7. Si les saignements s'arrêtent avant 40 jours après l'accouchement, que faire ?", a: 'Dès que la pureté est constatée (même avant 40 jours), la femme fait le Ghusl et reprend la prière, le jeûne et la vie conjugale.' },
+          { cat: 'accouchement', cls: 'gold', q: "8. Que faire si les saignements continuent au-delà de 40 jours après l'accouchement ?", a: "Au-delà de la limite maximale des lochies (généralement 40 jours selon la majorité des savants), le sang qui persiste est traité comme de l'Istihada : Ghusl et reprise de la prière avec Wudu à chaque prière." },
+          { cat: 'intimite', cls: '', q: '9. Que faut-il faire après un rapport conjugal (état de Janaba) ?', a: 'Le rapport conjugal entraîne la grande impureté rituelle (Janaba). Il est obligatoire d’accomplir le Ghusl avant de prier.' },
+          { cat: 'intimite', cls: 'lav', q: '10. Peut-on reporter le Ghusl après un rapport conjugal (par exemple la nuit au Ramadan) ?', a: "Oui, il est permis de reporter le Ghusl (par exemple jusqu'au matin ou avant le Fajr), à condition de le faire à temps pour la prière. Pour le jeûne, être en Janaba à l'aube n'annule pas le jeûne si l'intention a été prise." },
+          { cat: 'intimite', cls: 'mint', q: '11. Les rapports conjugaux sont-ils interdits pendant les règles et les lochies ?', a: 'Oui, le rapport sexuel proprement dit est interdit pendant les menstrues et les lochies jusqu’à la fin des saignements et l’accomplissement du Ghusl.' },
+          { cat: 'intimite', cls: 'gold', q: "12. Un seul Ghusl suffit-il si l'on cumule plusieurs motifs (règles + rapport conjugal) ?", a: 'Oui, un seul Ghusl complet avec l’intention suffit à lever la grande impureté rituelle pour l’ensemble des motifs.' }
+        ],
+        settingsTitle: '⚙️ Paramètres & Confidentialité',
+        cycleLenLabel: 'Cycle moyen (jours) :',
+        periodLenLabel: 'Durée des règles (jours) :',
+        privacyNote: '🔒 <strong>Privé :</strong> tout reste enregistré uniquement sur votre appareil.',
+        btnClearData: '🗑️ Tout effacer',
+        confirmClear: 'Voulez-vous vraiment tout effacer sur cet appareil ?'
+      },
+
+      en: {
+        locale: 'en-US',
+        dir: 'ltr',
+        title: '🌸 Sakinah ✨',
+        subtitle: 'Your gentle and private companion to track your cycle, prayers, and fasting 🌙💖',
+        navHome: 'Home',
+        navCal: 'Calendar',
+        navQada: 'Fasting & Qada',
+        navGuide: 'Guide & FAQ',
+        socialTitle: '💐 Etiquette of the Muslim Woman (Social Life)',
+        socialSubtitle: 'Gentle guidance on modest dress, perfume, makeup, and everyday social conduct.',
+        socialItems: [
+          {
+            cls: '',
+            ico: '👗',
+            title: 'Modest Dress (Hijab / Abaya)',
+            text: 'Outside the home or around non-mahram men, clothing should cover properly, be loose-fitting, and opaque (not sheer or tight), preserving modesty and dignity.',
+            tag: 'Dress & Modesty'
+          },
+          {
+            cls: 'lav',
+            ico: '🌸',
+            title: 'Perfume Outside the Home',
+            text: 'A Muslim woman avoids wearing strong, noticeable perfume when going out where non-mahram men are present. At home, she may wear perfume freely for herself or her husband.',
+            tag: 'Perfume • Home ✓'
+          },
+          {
+            cls: 'gold',
+            ico: '💄',
+            title: 'Makeup & Adornment',
+            text: 'Noticeable makeup and flashy jewelry are avoided outdoors around non-mahram men. At home or among women and mahram family members, she may beautify herself freely.',
+            tag: 'Beauty • At Home ✓'
+          },
+          {
+            cls: 'mint',
+            ico: '🏡',
+            title: 'Freedom & Beauty at Home',
+            text: 'In the privacy of her home, she is completely free to wear whatever she loves, style her hair, wear perfume, and apply makeup for her comfort and marital life.',
+            tag: 'At Home'
+          },
+          {
+            cls: '',
+            ico: '👀',
+            title: 'Modesty of Gaze & Speech',
+            text: 'In social interactions, maintain dignity and respect: lower the gaze, speak clearly and courteously, and keep healthy boundaries.',
+            tag: 'Conduct'
+          },
+          {
+            cls: 'lav',
+            ico: '🤝',
+            title: 'Healthy Boundaries & Privacy',
+            text: 'Avoid being alone (Khalwa) with a non-mahram man, and uphold Islamic etiquette in public spaces, workplaces, and online communication.',
+            tag: 'Social Life'
+          },
+          {
+            cls: 'gold',
+            ico: '✨',
+            title: 'Voice & Demeanor',
+            text: 'In public, keep a calm, composed posture and a natural, respectful tone of voice without seeking unnecessary attention.',
+            tag: 'Dignity & Grace'
+          },
+          {
+            cls: 'mint',
+            ico: '🧴',
+            title: 'Cleanliness & Self-Care',
+            text: 'Islam strongly encourages cleanliness, neat clothing, and taking care of oneself within the bounds of modesty.',
+            tag: 'Self-Care'
+          }
+        ],
+        encourageCardTitle: 'Sweet Thoughts',
+        btnNewEncourage: '💖 Another Sweet Note ✨',
+        notifCenterTitle: 'Schedule an Alert',
+        notifCenterDesc: 'Choose how many days before your period starts and ends you want to be alerted.',
+        notifLeadLabel: 'Days before start',
+        notifEndLeadLabel: 'Days before end',
+        btnValidateAlert: '✅ Validate',
+        alertSavedMsg: (b, e) => `${b}d before start • ${e}d before end`,
+        dayUnitShort: 'J',
+        popupCloseBtn: '🌸 Close',
+        popupNextBtn: '💖 Another Sweet Note',
+        badgeUpcoming: '🌸 Countdown',
+        badgeEnding: '✨ Almost Over',
+        badgeEncourage: '💖 Sweet Note',
+        notifUpcoming: (days) =>
+          `<strong>${days} day(s)</strong> left before your period, courage everything will be okay 💖`,
+        notifEnding: (days) =>
+          `<strong>${days} day(s)</strong> left, it’s almost over 🌸💖`,
+        notifEndingPlain: (days) =>
+          `${days} day(s) left, it’s almost over 🌸💖`,
+        encouragements: [
+          '🌸 ✨ Every small Dhikr is a blossom in your heart. Even without prayer, you stay close to Allah and cherished 💖🌷',
+          '💖 ⭐ Rest gently: making Du’a, thanking Allah, and sharing kindness are lovely forms of worship 🌸✨',
+          '🌷 ✨ Feeling tired? Take a breath, smile, and say “SubhanAllah wa bihamdih” as your heart finds peace 💖🌸',
+          '🌙 💖 Both during and outside your cycle, every gentle deed, charity, and sincere Du’a is precious with Allah ✨🌸',
+          '✨ 🌸 You are precious and radiant: care for your body, lift a quiet Du’a, and trust in Allah’s mercy 💖🌷'
+        ],
+        todayCardTitle: '🌺 Today’s Log',
+        periodStart: '🌸 Start Period',
+        periodRemove: '🌸 Remove Period Today',
+        fastDone: '🤲 Fast Completed',
+        fastSaved: '💚 Fast Recorded',
+        rattrapeDone: '⭐ Fast Made Up',
+        rattrapeSaved: '⭐ Fast Made Up Recorded',
+        statPrayersLabel: 'Exempted Prayers (Total)',
+        statQadaLabel: 'Missed Fast Days to Make Up',
+        statFastedLabel: 'Days Fasted (This Month)',
+        statRamadanMonthLabel: 'Ramadan Days (This Month)',
+        nextCycleTitle: '✨ Next Cycle Estimate',
+        noCycleYet: 'Mark your period days in the <strong>Calendar</strong> or using the button above to estimate your next cycle 🌸.',
+        nextCycleText: (start, days, nextFmt, len) =>
+          `Last cycle started on <strong>${start}</strong> (${days} day(s)).<br>Estimated next cycle around <strong>${nextFmt}</strong> (based on a ${len}-day cycle).`,
+        dhikrTitle: '💖 Remembrance & Worship Without Prayer',
+        dhikrIntro: 'During menstruation, a woman stays close to Allah through Dhikr, supplications (Du’a), reading translations, and charity.',
+        btnAddDhikr: '+1 Dhikr 🌸',
+        btnNextDhikr: 'Switch',
+        btnResetDhikr: 'Reset',
+        dhikrs: [
+          'SubhanAllah wa bihamdih ✨',
+          'Alhamdulillah 🌸',
+          'Allahu Akbar 🌙',
+          'Astaghfirullah al-Azim 💖',
+          'La ilaha illAllah 🤍'
+        ],
+        brushes: {
+          menstrues: '🌸 Period',
+          jeune: '💚 Fasted Day',
+          non_jeune: '🌙 Non-Fasted Day',
+          rattrape: '⭐ Fast Made Up',
+          clear: '🧽 Clear'
+        },
+        dragHint: '👆 Slide your finger (or mouse) across multiple days to select them at once ✨',
+        markWholeMonthRamadan: '🌙 Mark Entire Month as Non-Fasted Day',
+        weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        legend: [
+          '🌸 Period',
+          '💚 Fasted Day',
+          '🌙 Non-Fasted Day',
+          '⭐ Fast Made Up'
+        ],
+        msMenstrues: '🌸 Period',
+        msJeune: '💚 Fasted Day',
+        msRamadan: '🌙 Non-Fasted Day',
+        msRattrape: '⭐ Fast Made Up',
+        qadaTitle: '🌙 Missed Fasting Tracker (Qada)',
+        qadaDesc: 'Every day marked as both <strong>🌸 Period</strong> and <strong>🌙 Ramadan</strong> automatically adds to your days to make up.',
+        qadaText: (made, due, left) => `${made} made up of ${due} • Remaining: ${left} day(s)`,
+        btnPlusQada: '+1 Day Made Up',
+        btnMinusQada: '-1 Day',
+        oldQadaLabel: 'Remaining days from previous years:',
+        historyTitle: '📅 Cycle History',
+        noHistory: 'No cycles recorded yet.',
+        dayShort: 'd',
+        prayersShort: 'prayers',
+        ghuslTitle: '🛁 Visual Ghusl Guide (Full Ritual Bath)',
+        ghuslDesc: 'Simple visual reminders of the Ghusl steps when your cycle ends.',
+        ghuslSteps: [
+          { badge: 'Step 1', cls: '', icon: 'niyyah', text: 'Form the intention (Niyyah) in your heart to purify yourself for prayer.' },
+          { badge: 'Step 2', cls: 'alt-mint', icon: 'bismillah', text: 'Say “Bismillah” and wash both hands 3 times.' },
+          { badge: 'Step 3', cls: 'alt-gold', icon: 'cleanse', text: 'Clean the private area and remove any trace.' },
+          { badge: 'Step 4', cls: '', icon: 'wudu', text: 'Perform ablution (Wudu) as for prayer.' },
+          { badge: 'Step 5', cls: 'alt-mint', icon: 'pour_body', text: 'Pour water over the head (reaching the hair roots), then over the whole body: right side first, then left.' }
+        ],
+        wuduTitle: '💧 Ablution Reminder (Wudu)',
+        wuduDesc: 'Quick visual reminder of the Wudu steps:',
+        wuduSteps: [
+          { icon: 'niyyah', title: '1. Intention & “Bismillah”', sub: 'Set the intention in your heart and say Bismillah.' },
+          { icon: 'hands', title: '2. Wash hands (3 times)', sub: 'Wash both hands up to the wrists.' },
+          { icon: 'mouth_nose', title: '3. Rinse mouth & nose (3 times)', sub: 'Rinse mouth and gently cleanse nostrils.' },
+          { icon: 'face', title: '4. Wash face (3 times)', sub: 'From hairline to chin and ear to ear.' },
+          { icon: 'arms', title: '5. Wash arms to elbows (3 times)', sub: 'Start with the right arm, then the left.' },
+          { icon: 'head', title: '6. Wipe head & ears (once)', sub: 'Wipe over the head and inside/outside of the ears.' },
+          { icon: 'feet', title: '7. Wash feet to ankles (3 times)', sub: 'Start with the right foot, then the left.' }
+        ],
+        markersTitle: '📖 Key Rulings for Muslim Women',
+        markers: [
+          { cls: '', html: '<strong>🌸 Menstruation (Hayd):</strong><br />Prayer and fasting are paused. Missed prayers are <strong>not</strong> made up. Missed Ramadan fast days must be made up (Qada) before the next Ramadan.' },
+          { cls: 'lav', html: '<strong>🧡 Istihada (Non-menstrual Bleeding):</strong><br />If bleeding continues beyond your habit/limit (often 10 to 15 days depending on the school), it is Istihada: prayer and fasting remain obligatory with fresh Wudu for each prayer.' },
+          { cls: 'mint', html: '<strong>✨ Sign of Purity (Tuhr):</strong><br />Menstruation ends upon seeing the white discharge (<em>Qassa Bayda’</em>) or complete dryness. Perform <strong>Ghusl</strong> to resume prayer.' },
+          { cls: 'gold', html: '<strong>🤲 Recommended Worship During Period:</strong><br />Dhikr, Istighfar, supplications (Du’a), listening to Quran, reading translations or beneficial books, and charity (Sadaqa).' }
+        ],
+        faqTitle: '❓ Women’s Religious FAQ (Menstruation, Childbirth & Marital Relations)',
+        faqSubtitle: 'Clear answers to common questions (please consult a trusted scholar or your school of thought for specific cases).',
+        faqCats: {
+          all: 'All',
+          menstrues: '🌸 Menstruation (Hayd)',
+          accouchement: '🤱 Childbirth (Nifas)',
+          intimite: '💑 Marital Relations (Janaba)'
+        },
+        faqs: [
+          { cat: 'menstrues', cls: '', q: '1. Do I make up prayers missed during my period?', a: 'No. Missed obligatory prayers during menstruation are not made up, unlike missed Ramadan fast days which must be made up (Qada).' },
+          { cat: 'menstrues', cls: 'lav', q: '2. How do I tell menstruation (Hayd) apart from Istihada?', a: 'Menstrual bleeding matches your usual cycle; bleeding beyond your habit or maximum limit (often 10–15 days depending on the school) is Istihada, where prayer and fasting continue with Wudu for each prayer.' },
+          { cat: 'menstrues', cls: 'mint', q: '3. When do I resume prayer and fasting after my period ends?', a: 'As soon as the sign of purity appears (white discharge / Qassa Bayda’ or complete dryness), perform Ghusl and resume prayer and fasting.' },
+          { cat: 'menstrues', cls: 'gold', q: '4. Can I do Dhikr, make Du’a, or listen to Quran during my period?', a: 'Yes, Dhikr, Du’a, Istighfar, and charity are strongly encouraged. For reciting or touching the Quran, follow the guidance of your school of thought or a reliable scholar.' },
+          { cat: 'menstrues', cls: '', q: '5. Do yellowish or brownish discharges count as menstruation?', a: 'When occurring continuously with your period or before the sign of purity, many scholars count them as part of menstruation; after confirmed purity and Ghusl, they generally do not count as menstruation.' },
+          { cat: 'accouchement', cls: 'lav', q: '6. What are the rules after childbirth (Nifas / postpartum bleeding)?', a: 'While postpartum bleeding (Nifas) is present, prayer, fasting, and sexual intercourse are paused. Prayers are not made up, while missed Ramadan fast days must be made up.' },
+          { cat: 'accouchement', cls: 'mint', q: '7. If bleeding stops before 40 days after childbirth, what should I do?', a: 'Once purity is confirmed (even before 40 days), perform Ghusl and resume prayer, fasting, and marital life.' },
+          { cat: 'accouchement', cls: 'gold', q: '8. What if bleeding continues past 40 days after childbirth?', a: 'Beyond the maximum postpartum limit (commonly 40 days according to most scholars), continued bleeding is treated as Istihada: perform Ghusl and resume prayer with Wudu for each prayer.' },
+          { cat: 'intimite', cls: '', q: '9. What is required after marital relations (state of Janaba)?', a: 'Marital relations place you in major ritual impurity (Janaba). Performing Ghusl is required before praying.' },
+          { cat: 'intimite', cls: 'lav', q: '10. Can I delay Ghusl after marital relations (e.g., at night during Ramadan)?', a: 'Yes, you may delay Ghusl (such as until morning or before Fajr), provided you complete it in time for prayer. Being in Janaba at dawn does not invalidate your fast if your intention was made.' },
+          { cat: 'intimite', cls: 'mint', q: '11. Is intercourse prohibited during menstruation and postpartum bleeding?', a: 'Yes, sexual intercourse is prohibited during menstruation and Nifas until bleeding stops and Ghusl is performed.' },
+          { cat: 'intimite', cls: 'gold', q: '12. Does one Ghusl suffice if multiple reasons apply (e.g., period ends + intercourse)?', a: 'Yes, one complete Ghusl with proper intention suffices to lift major ritual impurity for all applicable reasons.' }
+        ],
+        settingsTitle: '⚙️ Settings & Privacy',
+        cycleLenLabel: 'Average cycle (days):',
+        periodLenLabel: 'Period length (days):',
+        privacyNote: '🔒 <strong>Private:</strong> everything stays saved only on your device.',
+        btnClearData: '🗑️ Clear All',
+        confirmClear: 'Are you sure you want to clear everything on this device?'
+      },
+
+      ar: {
+        locale: 'ar-SA',
+        dir: 'rtl',
+        title: '🌸 سَكِينَة ✨',
+        subtitle: 'رفيقتكِ اللطيفة والخاصة لمتابعة الدورة الشهرية والصلاة والصيام 🌙💖',
+        navHome: 'الرئيسية',
+        navCal: 'التقويم',
+        navQada: 'الصيام والقضاء',
+        navGuide: 'الدليل والأسئلة',
+        socialTitle: '💐 آداب وأحكام المرأة المسلمة (الحياة الاجتماعية)',
+        socialSubtitle: 'إرشادات لطيفة وواضحة حول اللباس والحشمة والعطر والزينة والتعامل اليومي.',
+        socialItems: [
+          {
+            cls: '',
+            ico: '👗',
+            title: 'اللباس الشرعي (الحجاب / العباية)',
+            text: 'عند الخروج أو أمام الرجال غير المحارم، يكون اللباس ساتراً وفضفاضاً وغير شفاف ولا ضيقاً، صوناً للحياء والكرامة.',
+            tag: 'اللباس والحياء'
+          },
+          {
+            cls: 'lav',
+            ico: '🌸',
+            title: 'العطر خارج المنزل',
+            text: 'تتجنب المرأة المسلمة التعطر بعطر فواح يشمّه الرجال الأجانب عند الخروج، بينما يجوز لها التعطر بحرية داخل بيتها لنفسها أو لزوجها.',
+            tag: 'العطر • في البيت ✓'
+          },
+          {
+            cls: 'gold',
+            ico: '💄',
+            title: 'المكياج والزينة',
+            text: 'لا يُظهر المكياج اللافت أو الزينة الفاخرة أمام غير المحارم خارج المنزل، أما داخل البيت أو بين النساء والمحارم فلها أن تتزين بحرية تامة.',
+            tag: 'الزينة • في البيت ✓'
+          },
+          {
+            cls: 'mint',
+            ico: '🏡',
+            title: 'الحرية والأناقة داخل المنزل',
+            text: 'في بيتها تتمتع المرأة المسلمة بحرية كاملة في ارتداء ما تحب، وتصفيف شعرها، والتعطر والتزين لراحتها وحياتها الزوجية.',
+            tag: 'في المنزل'
+          },
+          {
+            cls: '',
+            ico: '👀',
+            title: 'غض البصر وأدب الحديث',
+            text: 'في التعاملات الاجتماعية يُحرص على الوقار والاحترام: غض البصر، والكلام الواضح المهذب، والحفاظ على حدود صحية في التواصل.',
+            tag: 'السلوك والأدب'
+          },
+          {
+            cls: 'lav',
+            ico: '🤝',
+            title: 'الحدود في التعامل والاختلاط',
+            text: 'تجنب الخلوة مع غير المحرم، ومراعاة الضوابط الشرعية في اللقاءات والعمل والتواصل عبر الإنترنت.',
+            tag: 'الحياة الاجتماعية'
+          },
+          {
+            cls: 'gold',
+            ico: '✨',
+            title: 'الصوت والوقار',
+            text: 'الحفاظ على نبرة صوت طبيعية واضحة ومهذبة، ومشية متزنة بعيدة عن لفت الانتباه غير الضروري.',
+            tag: 'الوقار والرقي'
+          },
+          {
+            cls: 'mint',
+            ico: '🧴',
+            title: 'النظافة والعناية بالنفس',
+            text: 'يحث الإسلام على النظافة وطهارة الثياب والعناية بالجسم والصحة، مع الالتزام بحدود الحشمة عند الخروج.',
+            tag: 'العناية والرفاه'
+          }
+        ],
+        encourageCardTitle: 'خواطر لطيفة',
+        btnNewEncourage: '💖 رسالة لطيفة أخرى ✨',
+        notifCenterTitle: 'برمجة تنبيه',
+        notifCenterDesc: 'حدّدي عدد الأيام قبل بداية الحيض وقبل نهايته لتلقي التنبيه.',
+        notifLeadLabel: 'أيام قبل البداية',
+        notifEndLeadLabel: 'أيام قبل النهاية',
+        btnValidateAlert: '✅ تأكيد',
+        alertSavedMsg: (b, e) => `${b}ي قبل البداية • ${e}ي قبل النهاية`,
+        dayUnitShort: 'J',
+        popupCloseBtn: '🌸 إغلاق',
+        popupNextBtn: '💖 رسالة لطيفة أخرى',
+        badgeUpcoming: '🌸 عدّ تنازلي',
+        badgeEnding: '✨ قاربت النهاية',
+        badgeEncourage: '💖 خاطرة لطيفة',
+        notifUpcoming: (days) =>
+          `يتبقّى <strong>${days} يوم</strong> قبل الحيض، تشجّعي وستمرّ الأمور بخير 💖`,
+        notifEnding: (days) =>
+          `يتبقّى <strong>${days} يوم</strong>، قاربت النهاية 🌸💖`,
+        notifEndingPlain: (days) =>
+          `يتبقّى ${days} يوم، قاربت النهاية 🌸💖`,
+        encouragements: [
+          '🌸 ✨ كل ذكرٍ خفيف زهرة تتفتح في قلبكِ؛ وحتى من دون صلاة تبقين قريبة من الله ومحبوبة لديه 💖🌷',
+          '💖 ⭐ خذي قسطاً من الراحة بلطف: الدعاء والشكر والابتسامة الطيبة عبادات جميلة تُسعد القلب 🌸✨',
+          '🌷 ✨ شعرتِ بتعبٍ قليل؟ خذي نفساً عميقاً وقولي «سبحان الله وبحمده» لتطمئن روحكِ 💖🌸',
+          '🌙 💖 في أيام الدورة وبعدها، كل كلمة طيبة وصدقة ودعاء صادق لها أثر جميل عند الله ✨🌸',
+          '✨ 🌸 أنتِ غالية ومشرقة: اهتمي بنفسكِ، وارفعي دعاءً دافئاً، وثقي برحمة الله الواسعة 💖🌷'
+        ],
+        todayCardTitle: '🌺 متابعة اليوم',
+        periodStart: '🌸 بداية الحيض',
+        periodRemove: '🌸 إزالة الحيض لليوم',
+        fastDone: '🤲 تم الصيام',
+        fastSaved: '💚 تم تسجيل الصيام',
+        rattrapeDone: '⭐ صيام مقضي',
+        rattrapeSaved: '⭐ تم تسجيل الصيام المقضي',
+        statPrayersLabel: 'الصلوات المعفى عنها (الإجمالي)',
+        statQadaLabel: 'أيام الصيام الواجب قضاؤها',
+        statFastedLabel: 'الأيام المصومة (هذا الشهر)',
+        statRamadanMonthLabel: 'أيام رمضان (هذا الشهر)',
+        nextCycleTitle: '✨ تقدير موعد الدورة القادمة',
+        noCycleYet: 'حدّدي أيام الحيض في <strong>التقويم</strong> أو من الزر أعلاه لتقدير موعد دورتكِ القادمة 🌸.',
+        nextCycleText: (start, days, nextFmt, len) =>
+          `بدأتِ آخر دورة في <strong>${start}</strong> (${days} يوم).<br>الموعد التقديري للدورة القادمة حوالي <strong>${nextFmt}</strong> (على أساس دورة ${len} يوماً).`,
+        dhikrTitle: '💖 الذكر والعبادة أثناء الحيض',
+        dhikrIntro: 'تبقى المرأة قريبة من الله أثناء الحيض بالذكر والدعاء والاستغفار وسماع القرآن وقراءة التفسير والصدقة.',
+        btnAddDhikr: '+1 ذكر 🌸',
+        btnNextDhikr: 'تغيير الذكر',
+        btnResetDhikr: 'تصفير',
+        dhikrs: [
+          'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ✨',
+          'الْحَمْدُ لِلَّهِ 🌸',
+          'اللَّهُ أَكْبَرُ 🌙',
+          'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ 💖',
+          'لَا إِلَهَ إِلَّا اللَّهُ 🤍'
+        ],
+        brushes: {
+          menstrues: '🌸 حيض',
+          jeune: '💚 يوم صيام',
+          non_jeune: '🌙 يوم غير مصوم',
+          rattrape: '⭐ صيام مقضي',
+          clear: '🧽 مسح'
+        },
+        dragHint: '👆 اسحبي إصبعكِ (أو الفأرة) على عدة أيام لتحديدها دفعة واحدة ✨',
+        markWholeMonthRamadan: '🌙 تحديد الشهر كاملاً كيوم غير مصوم',
+        weekdays: ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
+        legend: [
+          '🌸 حيض',
+          '💚 يوم صيام',
+          '🌙 يوم غير مصوم',
+          '⭐ صيام مقضي'
+        ],
+        msMenstrues: '🌸 حيض',
+        msJeune: '💚 يوم صيام',
+        msRamadan: '🌙 يوم غير مصوم',
+        msRattrape: '⭐ صيام مقضي',
+        qadaTitle: '🌙 متابعة قضاء الصيام',
+        qadaDesc: 'كل يوم يُحدَّد كـ <strong>🌸 حيض</strong> و <strong>🌙 رمضان</strong> معاً يُضاف تلقائياً إلى أيام القضاء.',
+        qadaText: (made, due, left) => `تم قضاء ${made} من ${due} • المتبقي: ${left} يوم`,
+        btnPlusQada: '+1 يوم مقضي',
+        btnMinusQada: '-1 يوم',
+        oldQadaLabel: 'الأيام المتبقية من سنوات سابقة:',
+        historyTitle: '📅 سجل الدورات',
+        noHistory: 'لا توجد دورات مسجلة بعد.',
+        dayShort: 'ي',
+        prayersShort: 'صلاة',
+        ghuslTitle: '🛁 تذكير بصري بالغسل (الاغتسال)',
+        ghuslDesc: 'خطوات بسيطة ومصورة لتذكّر طريقة الغسل بعد انتهاء الحيض.',
+        ghuslSteps: [
+          { badge: 'الخطوة 1', cls: '', icon: 'niyyah', text: 'عقد النية في القلب للطهارة واستباحة الصلاة.' },
+          { badge: 'الخطوة 2', cls: 'alt-mint', icon: 'bismillah', text: 'التسمية («بسم الله») وغسل الكفين ثلاث مرات.' },
+          { badge: 'الخطوة 3', cls: 'alt-gold', icon: 'cleanse', text: 'غسل الفرج وإزالة ما يعلق به.' },
+          { badge: 'الخطوة 4', cls: '', icon: 'wudu', text: 'الوضوء وضوءاً كاملاً كوضوء الصلاة.' },
+          { badge: 'الخطوة 5', cls: 'alt-mint', icon: 'pour_body', text: 'إفاضة الماء على الرأس وصولاً لأصول الشعر، ثم على سائر الجسد: الشق الأيمن ثم الأيسر.' }
+        ],
+        wuduTitle: '💧 تذكير بالوضوء (الصغرى)',
+        wuduDesc: 'ملخص مصوّر وسريع لخطوات الوضوء:',
+        wuduSteps: [
+          { icon: 'niyyah', title: '1. النية والتسمية', sub: 'النية في القلب وقول «بسم الله».' },
+          { icon: 'hands', title: '2. غسل الكفين (3 مرات)', sub: 'غسل الكفين إلى الرسغين.' },
+          { icon: 'mouth_nose', title: '3. المضمضة والاستنشاق (3 مرات)', sub: 'المضمضة والاستنشاق والاستنثار بلطف.' },
+          { icon: 'face', title: '4. غسل الوجه (3 مرات)', sub: 'من منابت الشعر إلى أسفل الذقن ومن الأذن للأذن.' },
+          { icon: 'arms', title: '5. غسل اليدين إلى المرفقين (3 مرات)', sub: 'البدء باليمنى ثم اليسرى.' },
+          { icon: 'head', title: '6. مسح الرأس والأذنين (مرة واحدة)', sub: 'مسح الرأس ثم باطن الأذنين وظاهرهما.' },
+          { icon: 'feet', title: '7. غسل الرجلين إلى الكعبين (3 مرات)', sub: 'البدء باليمنى ثم اليسرى.' }
+        ],
+        markersTitle: '📖 أحكام وتنبيهات تهم المرأة المسلمة',
+        markers: [
+          { cls: '', html: '<strong>🌸 الحيض:</strong><br />تسقط الصلاة والصيام أثناء الحيض، ولا يُقضى ما فات من الصلوات، بينما يُقضى ما فات من أيام صيام رمضان قبل رمضان القادم.' },
+          { cls: 'lav', html: '<strong>🧡 الاستحاضة:</strong><br />إذا استمر الدم بعد عادة المرأة أو الحد الأقصى (غالباً 10 إلى 15 يوماً بحسب المذاهب) فهو استحاضة؛ فتجب الصلاة والصيام مع تجديد الوضوء لكل صلاة.' },
+          { cls: 'mint', html: '<strong>✨ علامة الطهر:</strong><br />ينتهي الحيض برؤية القصة البيضاء أو الجفاف التام، فتغتسل المرأة وتستأنف الصلاة والصيام.' },
+          { cls: 'gold', html: '<strong>🤲 العبادات المشروعة أثناء الحيض:</strong><br />الذكر، والاستغفار، والدعاء، وسماع القرآن، وقراءة كتب العلم والتفسير، والصدقة.' }
+        ],
+        faqTitle: '❓ الأسئلة الشائعة للنساء (الحيض، النفاس والجماع)',
+        faqSubtitle: 'إجابات واضحة لأكثر الأسئلة شيوعاً (يُستحسن مراجعة أهل العلم أو المذهب الفقهي في الحالات الخاصة).',
+        faqCats: {
+          all: 'الكل',
+          menstrues: '🌸 الحيض',
+          accouchement: '🤱 النفاس والولادة',
+          intimite: '💑 الجماع والجنابة'
+        },
+        faqs: [
+          { cat: 'menstrues', cls: '', q: '1. هل أقضي الصلوات التي فاتتني أثناء الحيض؟', a: 'لا، الصلوات الفائتة أثناء الحيض لا تُقضى، بخلاف أيام صيام رمضان التي يجب قضاؤها.' },
+          { cat: 'menstrues', cls: 'lav', q: '2. كيف أفرّق بين دم الحيض ودم الاستحاضة؟', a: 'دم الحيض يكون في مدة العادة أو ضمن الحد المعتبر، أما الدم المستمر بعد العادة أو الحد الأقصى (غالباً 10–15 يوماً حسب المذهب) فهو استحاضة وتجب فيه الصلاة مع الوضوء لكل صلاة.' },
+          { cat: 'menstrues', cls: 'mint', q: '3. متى أعود إلى الصلاة والصيام بعد انتهاء الحيض؟', a: 'بمجرد ظهور علامة الطهر (القصة البيضاء أو الجفاف التام)، تغتسلين الغسل الواجب وتستأنفين الصلاة والصيام.' },
+          { cat: 'menstrues', cls: 'gold', q: '4. هل يجوز الذكر والدعاء وسماع القرآن أثناء الحيض؟', a: 'نعم، يُستحب الذكر والدعاء والاستغفار والصدقة، أما قراءة القرآن أو مس المصحف فللمذاهب فيها تفصيل يُراعى فيه قول المذهب أو أهل العلم.' },
+          { cat: 'menstrues', cls: '', q: '5. هل تُعدّ الكدرة والصفرة من الحيض؟', a: 'إذا جاءت متصلة بالحيض أو قبل الطهر فكثير من أهل العلم يعدّها حيضاً، أما بعد حصول الطهر والغسل فلا تُعدّ حيضاً في الغالب.' },
+          { cat: 'accouchement', cls: 'lav', q: '6. ما أحكام النفاس بعد الولادة؟', a: 'ما دام دم النفاس موجوداً تمنع الصلاة والصيام والجماع؛ ولا تُقضى الصلوات، بينما يُقضى صيام رمضان الفائت.' },
+          { cat: 'accouchement', cls: 'mint', q: '7. إذا طهرت المرأة قبل الأربعين يوماً بعد الولادة فماذا تفعل؟', a: 'إذا رأت الطهر ولو قبل الأربعين يوماً تغتسل وتصلّي وتصوم وتحلّ لزوجها.' },
+          { cat: 'accouchement', cls: 'gold', q: '8. ماذا لو استمر الدم بعد الأربعين يوماً بعد الولادة؟', a: 'بعد تجاوز أقصى مدة النفاس (وهي أربعون يوماً عند جمهور أهل العلم) يُعدّ الدم استحاضة؛ فتغتسل وتصلّي وتتوضأ لكل صلاة.' },
+          { cat: 'intimite', cls: '', q: '9. ما الواجب بعد الجماع (الجنابة)؟', a: 'يوجب الجماع الغسل الكامل لرفع الجنابة قبل أداء الصلاة.' },
+          { cat: 'intimite', cls: 'lav', q: '10. هل يجوز تأخير الغسل بعد الجماع (مثلاً ليلاً في رمضان)؟', a: 'نعم، يجوز تأخير الغسل إلى ما قبل وقت الصلاة، ولا يبطل الصوم إذا أصبحت المرأة جنباً بعد عقد النية ليلاً، ولكن لا يجوز تأخير الصلاة عن وقتها.' },
+          { cat: 'intimite', cls: 'mint', q: '11. هل يحرم الجماع أثناء الحيض والنفاس؟', a: 'نعم، يحرم الجماع أثناء الحيض والنفاس حتى ينقطع الدم ويحصل الغسل.' },
+          { cat: 'intimite', cls: 'gold', q: '12. هل يجزئ غسل واحد إذا اجتمعت أكثر من موجبة (كانتهاء الحيض مع الجنابة)؟', a: 'نعم، يكفي غسل واحد كامل بنية الطهارة لرفع الحدث الأكبر عن جميع الموجبات.' }
+        ],
+        settingsTitle: '⚙️ الإعدادات والخصوصية',
+        cycleLenLabel: 'متوسط الدورة (أيام):',
+        periodLenLabel: 'مدة الحيض (أيام):',
+        privacyNote: '🔒 <strong>خصوصي:</strong> كل شيء يبقى محفوظاً على جهازكِ فقط.',
+        btnClearData: '🗑️ مسح الكل',
+        confirmClear: 'هل تريدين مسح كل البيانات المحفوظة على هذا الجهاز؟'
+      }
+    };
+
+    let state = loadState();
+    let currentBrush = 'menstrues';
+    let currentFaqCat = 'all';
+    let viewDate = new Date();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function t() {
+      return TRANSLATIONS[state.lang] || TRANSLATIONS.fr;
+    }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      state.lang = lang;
+      saveState();
+      applyDirectionAndLang();
+      renderAll();
+    }
+
+    function applyDirectionAndLang() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = tr.dir;
+      document.body.classList.toggle('lang-ar', state.lang === 'ar');
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      });
+    }
+
+    function fmtKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+
+    function closeAllMiniNumMenus() {
+      document.querySelectorAll('.mini-num-popover').forEach(p => p.classList.remove('show'));
+      document.querySelectorAll('.custom-num-box').forEach(b => b.classList.remove('open'));
+    }
+
+    let lastMiniPickTime = 0;
+    function renderMiniNumMenu(which) {
+      const menuEl = document.getElementById('miniNumMenu-' + which);
+      if (!menuEl) return;
+      const curVal = which === 'lead'
+        ? Math.min(7, Math.max(0, Number(state.notifLeadDays) || 0))
+        : Math.min(7, Math.max(0, Number(state.notifEndLeadDays) || 0));
+      let htmlOpts = '';
+      for (let n = 0; n <= 7; n++) {
+        const selClass = (n === curVal) ? ' selected' : '';
+        htmlOpts += `<button type="button" class="mini-num-opt${selClass}" data-which="${which}" data-val="${n}" onpointerup="handleMiniPick('${which}', ${n}, event)" onclick="handleMiniPick('${which}', ${n}, event)">${n}</button>`;
+      }
+      menuEl.innerHTML = htmlOpts;
+    }
+
+    function handleMiniPick(which, val, e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const now = Date.now();
+      if (now - lastMiniPickTime < 220) return;
+      lastMiniPickTime = now;
+      selectMiniNumValue(which, val, e);
+    }
+
+    function toggleMiniNumMenu(which, e) {
+      if (e) e.stopPropagation();
+      const menuEl = document.getElementById('miniNumMenu-' + which);
+      const btnEl = document.getElementById(which === 'lead' ? 'notifLeadTrigger' : 'notifEndLeadTrigger');
+      if (!menuEl) return;
+      const wasOpen = menuEl.classList.contains('show');
+      closeAllMiniNumMenus();
+      if (!wasOpen) {
+        renderMiniNumMenu(which);
+        menuEl.classList.add('show');
+        if (btnEl) btnEl.classList.add('open');
+      }
+    }
+
+    function selectMiniNumValue(which, val, e) {
+      if (e) e.stopPropagation();
+      const clamped = Math.min(7, Math.max(0, parseInt(val, 10) || 0));
+      if (which === 'lead') {
+        state.notifLeadDays = clamped;
+        const lbl = document.getElementById('notifLeadDays');
+        if (lbl) lbl.textContent = String(clamped);
+      } else {
+        state.notifEndLeadDays = clamped;
+        const lbl = document.getElementById('notifEndLeadDays');
+        if (lbl) lbl.textContent = String(clamped);
+      }
+      saveState();
+      closeAllMiniNumMenus();
+      renderHomeAndStats();
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.custom-j-picker-row')) {
+        closeAllMiniNumMenus();
+      }
+    });
+
+    function initDeco() {
+      const container = document.getElementById('bgDeco');
+      const icons = ['🌸', '✨', '💖', '🌷', '⭐', '🌺', '🤍', '🦋'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'float-item';
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 95 + '%';
+        el.style.top = Math.random() * 95 + '%';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+        el.style.animationDelay = (Math.random() * 5) + 's';
+        el.style.animationDuration = (7 + Math.random() * 6) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (id === 'tab-cal') {
+        viewDate = new Date();
+      }
+      renderAll();
+    }
+
+    function setBrush(b) {
+      currentBrush = b;
+      document.querySelectorAll('#brushBar .brush').forEach(el => {
+        el.classList.toggle('active', el.dataset.brush === b);
+      });
+    }
+
+    function applyDayProp(key, prop, forceValue) {
+      if (prop === 'clear') {
+        delete state.days[key];
+        return;
+      }
+      if (!state.days[key]) state.days[key] = {};
+      if (prop === 'non_jeune' || prop === 'ramadan_non_jeune') {
+        const nextVal = (typeof forceValue === 'boolean') ? forceValue : !state.days[key].nonJeune;
+        state.days[key].nonJeune = nextVal;
+        if (nextVal) state.days[key].jeune = false;
+      } else {
+        const nextVal = (typeof forceValue === 'boolean') ? forceValue : !state.days[key][prop];
+        state.days[key][prop] = nextVal;
+        if (prop === 'menstrues' && nextVal) {
+          state.days[key].jeune = false;
+          state.days[key].istihada = false;
+        }
+        if (prop === 'jeune' && nextVal) {
+          state.days[key].menstrues = false;
+          state.days[key].nonJeune = false;
+        }
+        if (prop === 'istihada' && nextVal) {
+          state.days[key].menstrues = false;
+        }
+      }
+      if (!Object.values(state.days[key]).some(Boolean)) {
+        delete state.days[key];
+      }
+    }
+
+    function toggleDayProp(key, prop) {
+      applyDayProp(key, prop);
+    }
+
+    function toggleToday(prop) {
+      const k = fmtKey(new Date());
+      toggleDayProp(k, prop);
+      saveState();
+      renderAll();
+    }
+
+    function changeMonth(delta) {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + delta, 1);
+      renderCalendar();
+    }
+
+    function markWholeMonthRamadan() {
+      const y = viewDate.getFullYear();
+      const m = viewDate.getMonth();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = fmtKey(new Date(y, m, d));
+        if (!state.days[key]) state.days[key] = {};
+        state.days[key].nonJeune = true;
+        state.days[key].jeune = false;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderStaticTexts() {
+      const tr = t();
+      document.getElementById('appTitle').textContent = tr.title;
+      document.getElementById('appSubtitle').textContent = tr.subtitle;
+      document.getElementById('navHome').textContent = tr.navHome;
+      document.getElementById('navCal').textContent = tr.navCal;
+      document.getElementById('navQada').textContent = tr.navQada;
+      document.getElementById('navGuide').textContent = tr.navGuide;
+
+      document.getElementById('socialTitle').textContent = tr.socialTitle;
+      document.getElementById('socialSubtitle').textContent = tr.socialSubtitle;
+      document.getElementById('socialList').innerHTML = tr.socialItems.map(item => `
+        <div class="social-card ${item.cls}">
+          <div class="social-card-head"><span>${item.ico}</span><span>${item.title}</span></div>
+          <p>${item.text}</p>
+          <span class="social-tag">${item.tag}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('encourageCardTitle').textContent = tr.encourageCardTitle;
+      document.getElementById('btnNewEncourage').textContent = tr.btnNewEncourage;
+      document.getElementById('notifCenterTitle').textContent = tr.notifCenterTitle;
+      const descEl = document.getElementById('notifCenterDesc');
+      if (descEl) {
+        descEl.textContent = tr.notifCenterDesc;
+        descEl.style.display = tr.notifCenterDesc ? 'block' : 'none';
+      }
+      document.getElementById('notifLeadLabel').textContent = tr.notifLeadLabel;
+      document.getElementById('notifEndLeadLabel').textContent = tr.notifEndLeadLabel;
+      const btnVal = document.getElementById('btnValidateAlert');
+      if (btnVal) {
+        if (isAlertValidated) {
+          btnVal.textContent = state.lang === 'ar' ? 'تم التأكيد ✅' : (state.lang === 'en' ? 'Validated ✅' : 'Validé ✅');
+        } else {
+          btnVal.textContent = state.lang === 'ar' ? 'تأكيد' : (state.lang === 'en' ? 'Validate' : 'Valider');
+        }
+      }
+      const s1 = document.getElementById('notifLeadSuffix');
+      const s2 = document.getElementById('notifEndLeadSuffix');
+      if (s1) s1.textContent = tr.dayUnitShort || 'j';
+      if (s2) s2.textContent = tr.dayUnitShort || 'j';
+      document.getElementById('rosePopupCloseBtn').textContent = tr.popupCloseBtn;
+      document.getElementById('rosePopupNextBtn').textContent = tr.popupNextBtn;
+      document.getElementById('todayCardTitle').textContent = tr.todayCardTitle;
+      document.getElementById('homeRecapMenstruesLabel').textContent = tr.msMenstrues;
+      document.getElementById('homeRecapJeuneLabel').textContent = tr.msJeune;
+      document.getElementById('homeRecapRamadanLabel').textContent = tr.msRamadan;
+      document.getElementById('homeRecapRattrapeLabel').textContent = tr.msRattrape;
+      document.getElementById('nextCycleTitle').textContent = tr.nextCycleTitle;
+
+      document.getElementById('dhikrTitle').textContent = tr.dhikrTitle;
+      document.getElementById('dhikrIntro').textContent = tr.dhikrIntro;
+      document.getElementById('btnAddDhikr').textContent = tr.btnAddDhikr;
+      document.getElementById('btnNextDhikr').textContent = tr.btnNextDhikr;
+      document.getElementById('btnResetDhikr').textContent = tr.btnResetDhikr;
+
+      document.querySelectorAll('#brushBar .brush').forEach(btn => {
+        const key = btn.dataset.brush;
+        if (tr.brushes[key]) btn.textContent = tr.brushes[key];
+      });
+      document.getElementById('calDragHint').textContent = tr.dragHint;
+      document.getElementById('calWeekdays').innerHTML = tr.weekdays.map(w => `<div>${w}</div>`).join('');
+      document.getElementById('calLegend').innerHTML = tr.legend.map(item => `<span>${item}</span>`).join('');
+
+      document.getElementById('qadaTitle').textContent = tr.qadaTitle;
+      document.getElementById('qadaDesc').innerHTML = tr.qadaDesc;
+      document.getElementById('btnPlusQada').textContent = tr.btnPlusQada;
+      document.getElementById('btnMinusQada').textContent = tr.btnMinusQada;
+      document.getElementById('oldQadaLabel').textContent = tr.oldQadaLabel;
+      document.getElementById('historyTitle').textContent = tr.historyTitle;
+
+      document.getElementById('ghuslTitle').textContent = tr.ghuslTitle;
+      document.getElementById('ghuslDesc').textContent = tr.ghuslDesc;
+      const wTitle = document.getElementById('wuduTitle');
+      const wDesc = document.getElementById('wuduDesc');
+      if (wTitle) wTitle.textContent = tr.wuduTitle;
+      if (wDesc) wDesc.textContent = tr.wuduDesc;
+
+      document.getElementById('markersTitle').textContent = tr.markersTitle;
+      document.getElementById('markersList').innerHTML = tr.markers.map(m =>
+        `<div class="guide-box ${m.cls}">${m.html}</div>`
+      ).join('');
+
+      document.getElementById('faqTitle').textContent = tr.faqTitle;
+      document.getElementById('faqSubtitle').textContent = tr.faqSubtitle;
+      document.querySelectorAll('#faqFilters .brush').forEach(btn => {
+        const cat = btn.dataset.faq;
+        if (tr.faqCats[cat]) btn.textContent = tr.faqCats[cat];
+      });
+
+      document.getElementById('faqList').innerHTML = tr.faqs.map(item =>
+        `<div class="guide-box ${item.cls} faq-item" data-cat="${item.cat}"><strong>${item.q}</strong><br />${item.a}</div>`
+      ).join('');
+      applyFaqFilter();
+
+      document.getElementById('settingsTitle').textContent = tr.settingsTitle;
+      document.getElementById('cycleLenLabel').textContent = tr.cycleLenLabel;
+      document.getElementById('periodLenLabel').textContent = tr.periodLenLabel;
+      document.getElementById('privacyNote').innerHTML = tr.privacyNote;
+      document.getElementById('btnClearData').textContent = tr.btnClearData;
+    }
+
+    function filterFaq(cat, btn) {
+      currentFaqCat = cat;
+      document.querySelectorAll('#faqFilters .brush').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFaqFilter();
+    }
+
+    function applyFaqFilter() {
+      document.querySelectorAll('#faqList .faq-item').forEach(item => {
+        item.style.display = (currentFaqCat === 'all' || item.dataset.cat === currentFaqCat) ? 'block' : 'none';
+      });
+    }
+
+    function renderCalendar() {
+      const tr = t();
+      const y = viewDate.getFullYear();
+      const m = viewDate.getMonth();
+      document.getElementById('calTitle').textContent = viewDate.toLocaleDateString(tr.locale, { month: 'long', year: 'numeric' });
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const todayKey = fmtKey(new Date());
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      let mMenstrues = 0, mJeune = 0, mNonJeune = 0, mRattrape = 0;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = fmtKey(new Date(y, m, d));
+        const info = state.days[key] || {};
+        if (info.menstrues) mMenstrues++;
+        if (info.jeune) mJeune++;
+        if (info.nonJeune || info.ramadan) mNonJeune++;
+        if (info.rattrape) mRattrape++;
+
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        if (key === todayKey) cell.classList.add('today');
+        if (info.menstrues) cell.classList.add('st-menstrues');
+        if (info.nonJeune) cell.classList.add('st-non-jeune');
+        if (info.ramadan) cell.classList.add('st-ramadan');
+        if (info.jeune) cell.classList.add('st-jeune');
+        if (info.rattrape) cell.classList.add('st-rattrape');
+        if (info.istihada) cell.classList.add('st-istihada');
+
+        const num = document.createElement('div');
+        num.textContent = d;
+        cell.appendChild(num);
+
+        const icons = document.createElement('div');
+        icons.className = 'day-icons';
+        if (info.menstrues) icons.innerHTML += '🌸';
+        if (info.jeune) icons.innerHTML += '💚';
+        if (info.nonJeune || info.ramadan) icons.innerHTML += '🌙';
+        if (info.rattrape) icons.innerHTML += '⭐';
+        cell.appendChild(icons);
+
+        cell.dataset.key = key;
+        grid.appendChild(cell);
+      }
+
+      document.getElementById('monthSummary').innerHTML = `
+        <div class="ms-item"><span>${tr.msMenstrues}</span><strong>${mMenstrues}</strong></div>
+        <div class="ms-item"><span>${tr.msJeune}</span><strong>${mJeune}</strong></div>
+        <div class="ms-item"><span>${tr.msRamadan}</span><strong>${mNonJeune}</strong></div>
+        <div class="ms-item"><span>${tr.msRattrape}</span><strong>${mRattrape}</strong></div>
+      `;
+    }
+
+    let isDraggingCal = false;
+    let dragTargetVal = true;
+    let dragVisitedKeys = new Set();
+
+    function getDayCellFromPoint(clientX, clientY) {
+      if (typeof clientX !== 'number' || typeof clientY !== 'number') return null;
+      const el = document.elementFromPoint(clientX, clientY);
+      if (!el) return null;
+      const cell = el.closest('.cal-day[data-key]');
+      return (cell && cell.closest('#calGrid')) ? cell : null;
+    }
+
+    function startCalDrag(e) {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      const cell = e.target && e.target.closest ? e.target.closest('.cal-day[data-key]') : null;
+      if (!cell || !cell.closest('#calGrid')) return;
+      isDraggingCal = true;
+      dragVisitedKeys = new Set();
+      const key = cell.dataset.key;
+      const info = state.days[key] || {};
+      if (currentBrush === 'clear') {
+        dragTargetVal = false;
+      } else if (currentBrush === 'non_jeune' || currentBrush === 'ramadan_non_jeune') {
+        dragTargetVal = !info.nonJeune;
+      } else {
+        dragTargetVal = !info[currentBrush];
+      }
+      if (calGridEl && calGridEl.setPointerCapture && e.pointerId !== undefined) {
+        try { calGridEl.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      applyDragToCell(cell);
+      if (e.cancelable) e.preventDefault();
+    }
+
+    function moveCalDrag(e) {
+      if (!isDraggingCal) return;
+      const cell = getDayCellFromPoint(e.clientX, e.clientY);
+      if (cell) {
+        applyDragToCell(cell);
+      }
+      if (e.cancelable) e.preventDefault();
+    }
+
+    function applyDragToCell(cell) {
+      const key = cell.dataset.key;
+      if (!key || dragVisitedKeys.has(key)) return;
+      dragVisitedKeys.add(key);
+      cell.classList.add('dragging');
+      applyDayProp(key, currentBrush, dragTargetVal);
+      syncAndNormalizeCalendarDays();
+      saveState();
+      renderHomeAndStats();
+      const info = state.days[key] || {};
+      cell.classList.toggle('st-menstrues', !!info.menstrues);
+      cell.classList.toggle('st-non-jeune', !!info.nonJeune);
+      cell.classList.toggle('st-ramadan', !!info.ramadan);
+      cell.classList.toggle('st-jeune', !!info.jeune);
+      cell.classList.toggle('st-rattrape', !!info.rattrape);
+      cell.classList.toggle('st-istihada', !!info.istihada);
+      const iconsEl = cell.querySelector('.day-icons');
+      if (iconsEl) {
+        let iconsHtml = '';
+        if (info.menstrues) iconsHtml += '🌸';
+        if (info.jeune) iconsHtml += '💚';
+        if (info.nonJeune || info.ramadan) iconsHtml += '🌙';
+        if (info.rattrape) iconsHtml += '⭐';
+        iconsEl.innerHTML = iconsHtml;
+      }
+    }
+
+    function endCalDrag() {
+      if (!isDraggingCal) return;
+      isDraggingCal = false;
+      dragVisitedKeys.clear();
+      document.querySelectorAll('.cal-day.dragging').forEach(c => c.classList.remove('dragging'));
+      saveState();
+      renderAll();
+    }
+
+    const calGridEl = document.getElementById('calGrid');
+    if (calGridEl) {
+      calGridEl.addEventListener('pointerdown', startCalDrag);
+      window.addEventListener('pointermove', moveCalDrag);
+      window.addEventListener('pointerup', endCalDrag);
+      window.addEventListener('pointercancel', endCalDrag);
+    }
+
+    function syncAndNormalizeCalendarDays() {
+      const cleaned = {};
+      Object.keys(state.days || {}).sort().forEach(k => {
+        const raw = state.days[k];
+        if (!raw || typeof raw !== 'object') return;
+        const item = {
+          menstrues: !!raw.menstrues,
+          jeune: !!raw.jeune,
+          nonJeune: !!raw.nonJeune,
+          ramadan: !!raw.ramadan,
+          rattrape: !!raw.rattrape,
+          istihada: !!raw.istihada
+        };
+        if (item.menstrues) {
+          item.jeune = false;
+          item.istihada = false;
+        } else if (item.jeune) {
+          item.menstrues = false;
+          item.nonJeune = false;
+        } else if (item.istihada) {
+          item.menstrues = false;
+        }
+        if (Object.values(item).some(Boolean)) {
+          cleaned[k] = item;
+        }
+      });
+      state.days = cleaned;
+    }
+
+    function computeStats() {
+      syncAndNormalizeCalendarDays();
+      let totalMenstrues = 0;
+      let ramadanMissed = 0;
+      let rattrapeInCal = 0;
+      let monthMenstrues = 0;
+      let monthFasted = 0;
+      let monthRamadan = 0;
+      let monthRattrape = 0;
+      const refDate = viewDate || new Date();
+      const ymPrefix = `${refDate.getFullYear()}-${String(refDate.getMonth() + 1).padStart(2, '0')}`;
+      const menstruesDates = [];
+
+      Object.keys(state.days).sort().forEach(k => {
+        const d = state.days[k];
+        if (d.menstrues) {
+          totalMenstrues++;
+          menstruesDates.push(k);
+          if (d.ramadan || d.nonJeune) ramadanMissed++;
+        }
+        if (d.rattrape) rattrapeInCal++;
+        if (k.startsWith(ymPrefix)) {
+          if (d.menstrues) monthMenstrues++;
+          if (d.jeune) monthFasted++;
+          if (d.nonJeune || d.ramadan) monthRamadan++;
+          if (d.rattrape) monthRattrape++;
+        }
+      });
+
+      const totalQadaDue = ramadanMissed + (Number(state.oldQada) || 0);
+      const totalMadeUp = rattrapeInCal + (Number(state.manualMadeUp) || 0);
+      const qadaLeft = Math.max(0, totalQadaDue - totalMadeUp);
+
+      const cycles = [];
+      menstruesDates.forEach(dateStr => {
+        const cur = new Date(dateStr + 'T12:00:00');
+        if (cycles.length === 0) {
+          cycles.push({ start: cur, end: cur, days: 1 });
+        } else {
+          const last = cycles[cycles.length - 1];
+          const diff = Math.round((cur - last.end) / (1000 * 60 * 60 * 24));
+          if (diff <= 1) {
+            last.end = cur;
+            last.days++;
+          } else {
+            cycles.push({ start: cur, end: cur, days: 1 });
+          }
+        }
+      });
+
+      return { totalMenstrues, totalQadaDue, totalMadeUp, qadaLeft, monthMenstrues, monthFasted, monthRamadan, monthRattrape, cycles };
+    }
+
+    function isOnPeriodToday() {
+      const todayKey = fmtKey(new Date());
+      return !!(state.days[todayKey] && state.days[todayKey].menstrues);
+    }
+
+    function pickRandomEncouragementIndex(listLen, excludeIdx) {
+      if (listLen <= 1) return 0;
+      let next = Math.floor(Math.random() * listLen);
+      if (next === excludeIdx) {
+        next = (next + 1) % listLen;
+      }
+      return next;
+    }
+
+    const FRIENDLY_PHASE_MESSAGES = {
+      fr: {
+        before: [
+          (d) => `🌸 Plus que <strong>${d} ${Number(d) > 1 ? 'js' : 'j'}</strong> : ça va commencer bientôt mais ça va être facile, t’inquiète pas 💖`,
+          (d) => `✨ Doux rappel (${d}${Number(d) > 1 ? 'js' : 'j'} avant le début) : respire tranquillement, tout va bien se passer 🌷💖`,
+          (d) => `🌷 Dans <strong>${d} ${Number(d) > 1 ? 'js' : 'j'}</strong> environ : prépare-toi en douceur, tu gères ça comme une championne 🌸✨`
+        ],
+        during: [
+          () => `💖 Bon courage au moment des menstrues : prends soin de toi, repose-toi et garde le sourire 🌸✨`,
+          () => `🌷 Douce pensée pendant tes menstrues : tu es forte et précieuse, vas-y à ton rythme 💖`,
+          () => `✨ Pendant ces jours-là, sois douce avec toi-même : un thé chaud, du repos et un petit sourire 🌸💖`
+        ],
+        ending: [
+          (r) => `🌸 T’inquiète pas, c’est bientôt la fin (plus que <strong>${r} ${Number(r) > 1 ? 'js' : 'j'}</strong> estimés) ! Tu as assuré 💖✨`,
+          () => `✨ T’inquiète pas, c’est bientôt la fin ! Encore un tout petit peu de patience et tu retrouves ton énergie 🌸💖`,
+          (r) => `💖 La fin approche (environ <strong>${r} ${Number(r) > 1 ? 'js' : 'j'}</strong>) : bravo pour ta patience, tout va pour le mieux 🌷✨`
+        ]
+      },
+      en: {
+        before: [
+          (d) => `🌸 <strong>${d} day(s)</strong> left: it’s starting soon, and it’s going to be easy, don’t worry 💖`,
+          (d) => `✨ Gentle heads-up (${d}d before start): take a deep breath, everything will go smoothly 🌷💖`
+        ],
+        during: [
+          () => `💖 Hang in there during your period: take care of yourself, rest gently, and keep smiling 🌸✨`,
+          () => `🌷 Soft encouragement during your cycle: go at your own pace, you’re doing great 💖`
+        ],
+        ending: [
+          (r) => `🌸 Don’t worry, it’s almost over (about <strong>${r} day(s)</strong> left)! You’ve got this 💖✨`,
+          () => `✨ Don’t worry, it’s almost over! Just a little more patience and your energy is right back 🌸💖`
+        ]
+      },
+      ar: {
+        before: [
+          (d) => `🌸 يتبقّى <strong>${d} يوم</strong>: ستبدأ قريباً وستكون سهلة بإذن الله، لا تقلقي 💖`,
+          (d) => `✨ تذكير لطيف (${d} أيام قبل البداية): خذي نفساً هادئاً، كل شيء سيكون بخير 🌷💖`
+        ],
+        during: [
+          () => `💖 بالتوفيق وتشجّعي أثناء الحيض: اهتمي بنفسكِ وارتاحي بلطف وابتسمي 🌸✨`,
+          () => `🌷 كلمة لطيفة خلال هذه الأيام: خذي وقتكِ للراحة، أنتِ قوية ومحبوبة 💖`
+        ],
+        ending: [
+          (r) => `🌸 لا تقلقي، قاربت النهاية (يتبقّى حوالي <strong>${r} يوم</strong>)! أحسنتِ صبراً 💖✨`,
+          () => `✨ لا تقلقي، قاربت النهاية! القليل من الصبر وتعود طاقتكِ بنشاط 🌸💖`
+        ]
+      }
+    };
+
+    let chronoMsgCursor = 0;
+
+    function buildScheduledAlerts(stats) {
+      const tr = t();
+      const langPack = FRIENDLY_PHASE_MESSAGES[state.lang] || FRIENDLY_PHASE_MESSAGES.fr;
+      const leadDays = Math.min(7, Math.max(0, Number.isFinite(Number(state.notifLeadDays)) ? Number(state.notifLeadDays) : 0));
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      const onPeriodToday = isOnPeriodToday();
+      const alerts = [];
+
+      if (leadDays <= 0 || onPeriodToday || stats.cycles.length === 0) {
+        return alerts;
+      }
+
+      const lastCycle = stats.cycles[stats.cycles.length - 1];
+      const nextPeriod = new Date(lastCycle.start.getTime() + ((Number(state.cycleLen) || 28) * 86400000));
+      const nextMid = new Date(nextPeriod.getFullYear(), nextPeriod.getMonth(), nextPeriod.getDate(), 12, 0, 0);
+      const diffBeforeStart = Math.round((nextMid - todayMid) / 86400000);
+
+      if (diffBeforeStart === leadDays) {
+        const pool = langPack.before;
+        const fn = pool[chronoMsgCursor % pool.length];
+        const msgHtml = fn(diffBeforeStart);
+        alerts.push({
+          id: 'upcoming-' + diffBeforeStart,
+          cls: '',
+          badge: tr.badgeUpcoming,
+          html: msgHtml,
+          plain: msgHtml.replace(/<[^>]+>/g, '')
+        });
+      }
+
+      return alerts;
+    }
+
+    function buildNotifications(stats) {
+      const tr = t();
+      const notifs = [...buildScheduledAlerts(stats)];
+      const encList = tr.encouragements || [];
+      if (encList.length > 0) {
+        const encMsg = encList[state.encourageIdx % encList.length];
+        notifs.push({
+          id: 'encourage-note',
+          cls: 'glow',
+          badge: tr.badgeEncourage,
+          html: encMsg,
+          plain: encMsg
+        });
+      }
+      return notifs;
+    }
+
+    function dismissNotif(id) {
+      if (!state.dismissedNotifs.includes(id)) {
+        state.dismissedNotifs.push(id);
+        saveState();
+        renderHomeAndStats();
+      }
+    }
+
+    function showFloralPopup(badgeText, htmlText, showNextNoteBtn, customIllusSvg, customTitleText) {
+      const tr = t();
+      const illusWrap = document.getElementById('rosePopupIllus');
+      const titleEl = document.getElementById('rosePopupStepTitle');
+
+      if (illusWrap) {
+        if (customIllusSvg) {
+          illusWrap.innerHTML = customIllusSvg;
+          illusWrap.classList.add('show');
+        } else {
+          illusWrap.innerHTML = '';
+          illusWrap.classList.remove('show');
+        }
+      }
+
+      if (titleEl) {
+        if (customTitleText) {
+          titleEl.textContent = customTitleText;
+          titleEl.style.display = 'block';
+        } else {
+          titleEl.textContent = '';
+          titleEl.style.display = 'none';
+        }
+      }
+
+      document.getElementById('rosePopupText').innerHTML = htmlText || '';
+      const nextBtn = document.getElementById('rosePopupNextBtn');
+      if (nextBtn) {
+        const isNoteMode = (typeof showNextNoteBtn === 'boolean')
+          ? showNextNoteBtn
+          : (badgeText === tr.badgeEncourage);
+        nextBtn.style.display = isNoteMode ? 'inline-flex' : 'none';
+      }
+      document.getElementById('rosePopupBackdrop').classList.add('show');
+    }
+
+    function getActSceneSvg(kind) {
+      const scenes = {
+        niyyah: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff0f7"/>
+          <path d="M48 76C48 76 22 57.5 22 36.5C22 26.8 29.5 19.5 38.2 19.5C43.2 19.5 46.3 22 48 25.2C49.7 22 52.8 19.5 57.8 19.5C66.5 19.5 74 26.8 74 36.5C74 57.5 48 76 48 76Z" fill="#ffd4e8" stroke="#d84b8a" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M48 31L51.2 37.8L58.7 38.7L53.2 43.9L54.6 51.3L48 47.7L41.4 51.3L42.8 43.9L37.3 38.7L44.8 37.8L48 31Z" fill="#d84b8a"/>
+          <circle cx="24" cy="22" r="3" fill="#7a5af8"/>
+          <circle cx="73" cy="24" r="3" fill="#1f9d72"/>
+        </svg>`,
+        bismillah: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#eefcf7"/>
+          <path d="M48 16C48 16 30 37 30 53.5C30 64.2 38.1 73 48 73C57.9 73 66 64.2 66 53.5C66 37 48 16 48 16Z" fill="#d4f6ea" stroke="#1f9d72" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M40 53.5C40 58.6 43.5 63 48 63" stroke="#1f9d72" stroke-width="3" stroke-linecap="round"/>
+          <path d="M23 26L27 30M73 26L69 30" stroke="#d84b8a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        cleanse: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff8eb"/>
+          <path d="M33 26C33 26 22 40.5 22 51.5C22 59.8 26.9 66.5 33 66.5C39.1 66.5 44 59.8 44 51.5C44 40.5 33 26 33 26Z" fill="#d8f5ec" stroke="#1f9d72" stroke-width="2.8"/>
+          <path d="M63 26C63 26 52 40.5 52 51.5C52 59.8 56.9 66.5 63 66.5C69.1 66.5 74 59.8 74 51.5C74 40.5 63 26 63 26Z" fill="#ebe6ff" stroke="#7a5af8" stroke-width="2.8"/>
+          <path d="M36 75H60" stroke="#d84b8a" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`,
+        wudu: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#f5f1ff"/>
+          <path d="M18 34H54C61.7 34 68 40.3 68 48V50" stroke="#7a5af8" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M68 58C68 58 62 65.8 62 71.5C62 75.1 64.7 78 68 78C71.3 78 74 75.1 74 71.5C74 65.8 68 58 68 58Z" fill="#c9ecff" stroke="#2c82c9" stroke-width="2.6"/>
+          <path d="M22 63C29 58 39 58 46 63" stroke="#d84b8a" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`,
+        pour_body: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff2f8"/>
+          <circle cx="48" cy="28" r="11" fill="#ffe3f0" stroke="#d84b8a" stroke-width="3"/>
+          <path d="M28 60C28 50.5 36.8 44 48 44C59.2 44 68 50.5 68 60V76H28V60Z" fill="#f3eeff" stroke="#7a5af8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M20 30L28 34.5M76 30L68 34.5" stroke="#1f9d72" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M48 11V15" stroke="#2c82c9" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        hands: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff2f8"/>
+          <rect x="22" y="38" width="21" height="30" rx="10.5" fill="#ffe3f0" stroke="#d84b8a" stroke-width="3"/>
+          <rect x="53" y="38" width="21" height="30" rx="10.5" fill="#dff7ee" stroke="#1f9d72" stroke-width="3"/>
+          <path d="M32.5 20V30M63.5 20V30" stroke="#2c82c9" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="32.5" cy="15" r="2.5" fill="#d84b8a"/>
+          <circle cx="63.5" cy="15" r="2.5" fill="#1f9d72"/>
+        </svg>`,
+        mouth_nose: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff5fa"/>
+          <circle cx="48" cy="48" r="25" fill="#ffffff" stroke="#d84b8a" stroke-width="3"/>
+          <path d="M48 34V49" stroke="#7a5af8" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M37 58C41 63 55 63 59 58" stroke="#1f9d72" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="3" fill="#2c82c9"/>
+        </svg>`,
+        face: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff3f9"/>
+          <circle cx="48" cy="50" r="24" fill="#ffffff" stroke="#d84b8a" stroke-width="3"/>
+          <path d="M27 32C35 24 61 24 69 32" stroke="#2c82c9" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="39" cy="47" r="3" fill="#3b2435"/>
+          <circle cx="57" cy="47" r="3" fill="#3b2435"/>
+          <path d="M42 56C45 60 51 60 54 56" stroke="#d84b8a" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`,
+        arms: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#f5f1ff"/>
+          <path d="M24 65L52 37L69 49" stroke="#7a5af8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M34 26L42 31M60 25L56 34" stroke="#1f9d72" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="24" cy="65" r="5" fill="#ffe3f0" stroke="#d84b8a" stroke-width="2.5"/>
+        </svg>`,
+        head: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#fff2f8"/>
+          <path d="M24 54C24 36 34.5 25 48 25C61.5 25 72 36 72 54" stroke="#d84b8a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M31 41C39.5 33.5 56.5 33.5 65 41" stroke="#2c82c9" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="55" r="5" fill="#ebe6ff" stroke="#7a5af8" stroke-width="2.5"/>
+          <circle cx="70.5" cy="55" r="5" fill="#ebe6ff" stroke="#7a5af8" stroke-width="2.5"/>
+        </svg>`,
+        feet: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="48" cy="48" r="40" fill="#eefcf7"/>
+          <path d="M33 27V56C33 62.6 38.4 68 45 68H70V59.5H48.5C44.4 59.5 41.5 56.6 41.5 52.5V27H33Z" fill="#dff7ee" stroke="#1f9d72" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M53 31V41" stroke="#2c82c9" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="53" cy="25" r="2.5" fill="#d84b8a"/>
+        </svg>`
+      };
+      return scenes[kind] || scenes.bismillah;
+    }
+
+    function openRitualActPopup(titleText, descText, iconKind) {
+      const tr = t();
+      showFloralPopup(
+        tr.ghuslTitle || '🌸',
+        descText || '',
+        false,
+        getActSceneSvg(iconKind),
+        titleText || ''
+      );
+    }
+
+    function hideRosePopup() {
+      document.getElementById('rosePopupBackdrop').classList.remove('show');
+    }
+
+    function closeRosePopup(e) {
+      if (e && e.target && e.target.id === 'rosePopupBackdrop') {
+        hideRosePopup();
+      }
+    }
+
+    function openPeriodAlertPopup() {
+      const tr = t();
+      const s = computeStats();
+      const scheduled = buildScheduledAlerts(s);
+      const combinedHtml = scheduled.map(item =>
+        `<div style="margin-bottom:8px;"><strong>${item.badge}</strong><br/>${item.html}</div>`
+      ).join('');
+      showFloralPopup(tr.notifCenterTitle, combinedHtml);
+    }
+
+    function cycleEncouragement(keepPopupOpen) {
+      const tr = t();
+      const list = tr.encouragements || [];
+      if (list.length === 0) return;
+      state.encourageIdx = pickRandomEncouragementIndex(list.length, Number(state.encourageIdx || 0));
+      state.dismissedNotifs = (state.dismissedNotifs || []).filter(x => x !== 'encourage-note');
+      saveState();
+      renderHomeAndStats();
+      const chosen = list[state.encourageIdx % list.length];
+      showFloralPopup(tr.badgeEncourage, chosen, true);
+    }
+
+    function renderHomeAndStats() {
+      const tr = t();
+      const today = new Date();
+      const todayKey = fmtKey(today);
+      document.getElementById('todayText').textContent = today.toLocaleDateString(tr.locale, {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      const tInfo = state.days[todayKey] || {};
+      document.getElementById('toggleTodayPeriod').textContent = tInfo.menstrues ? tr.periodRemove : tr.periodStart;
+      document.getElementById('toggleTodayFast').textContent = tInfo.jeune ? tr.fastSaved : tr.fastDone;
+      const rattrapeBtn = document.getElementById('toggleTodayRattrape');
+      if (rattrapeBtn) {
+        rattrapeBtn.textContent = tInfo.rattrape ? tr.rattrapeSaved : tr.rattrapeDone;
+        rattrapeBtn.classList.toggle('is-saved', !!tInfo.rattrape);
+      }
+
+      const s = computeStats();
+      const leadEl = document.getElementById('notifLeadDays');
+      if (leadEl) leadEl.textContent = String(Math.min(7, Math.max(0, Number(state.notifLeadDays) || 0)));
+      const endLeadEl = document.getElementById('notifEndLeadDays');
+      if (endLeadEl) endLeadEl.textContent = String(Math.min(7, Math.max(0, Number(state.notifEndLeadDays) || 0)));
+
+      const encList = tr.encouragements || [];
+      const currentEnc = encList[state.encourageIdx % encList.length] || '';
+      const encMsgEl = document.getElementById('encourageMessage');
+      if (encMsgEl) encMsgEl.textContent = currentEnc;
+
+      const newEncBtn = document.getElementById('btnNewEncourage');
+      if (newEncBtn) {
+        newEncBtn.disabled = false;
+        newEncBtn.style.opacity = '1';
+      }
+      const popupNextBtn = document.getElementById('rosePopupNextBtn');
+      if (popupNextBtn) {
+        popupNextBtn.disabled = false;
+        popupNextBtn.style.opacity = '1';
+      }
+
+      const bannersEl = document.getElementById('homeNotifBanners');
+      if (bannersEl) {
+        bannersEl.innerHTML = '';
+        bannersEl.style.display = 'none';
+      }
+
+      const savedBadgeWrap = document.getElementById('alertSavedBadgeWrap');
+      if (savedBadgeWrap && tr.alertSavedMsg) {
+        savedBadgeWrap.innerHTML = `<span class="alert-status-pill">${tr.alertSavedMsg(Number(state.notifLeadDays) || 0, Number(state.notifEndLeadDays) || 0)}</span>`;
+      }
+
+
+
+      document.getElementById('homeRecapMenstrues').textContent = s.monthMenstrues;
+      document.getElementById('homeRecapJeune').textContent = s.monthFasted;
+      document.getElementById('homeRecapRamadan').textContent = s.monthRamadan;
+      document.getElementById('homeRecapRattrape').textContent = s.monthRattrape;
+
+      const nextEl = document.getElementById('nextCycleInfo');
+      if (s.cycles.length === 0) {
+        nextEl.innerHTML = tr.noCycleYet;
+      } else {
+        const lastCycle = s.cycles[s.cycles.length - 1];
+        const nextDate = new Date(lastCycle.start.getTime() + (state.cycleLen * 86400000));
+        const startStr = `<span class="cycle-date-pink">${lastCycle.start.toLocaleDateString(tr.locale)}</span>`;
+        const nextStr = `<span class="cycle-date-pink">${nextDate.toLocaleDateString(tr.locale, { day: 'numeric', month: 'long', year: 'numeric' })}</span>`;
+        nextEl.innerHTML = tr.nextCycleText(startStr, lastCycle.days, nextStr, state.cycleLen);
+      }
+
+      const pct = s.totalQadaDue > 0 ? Math.min(100, Math.round((s.totalMadeUp / s.totalQadaDue) * 100)) : 100;
+      document.getElementById('qadaBar').style.width = pct + '%';
+      document.getElementById('qadaText').textContent = tr.qadaText(s.totalMadeUp, s.totalQadaDue, s.qadaLeft);
+
+      document.getElementById('oldQadaInput').value = state.oldQada || 0;
+      document.getElementById('cycleLen').value = state.cycleLen;
+      document.getElementById('periodLen').value = state.periodLen;
+
+      const hist = document.getElementById('historyList');
+      if (s.cycles.length === 0) {
+        hist.innerHTML = `<p style="font-size:0.96rem; color:var(--text-muted);">${tr.noHistory}</p>`;
+      } else {
+        hist.innerHTML = [...s.cycles].reverse().map(c => `
+          <div class="hist-item">
+            <div>
+              <strong>${c.start.toLocaleDateString(tr.locale)}</strong>
+              ${c.days > 1 ? ' → ' + c.end.toLocaleDateString(tr.locale) : ''}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <span class="badge badge-pink">${c.days} ${state.lang === 'fr' && c.days > 1 ? 'js' : tr.dayShort}</span>
+              <span class="badge badge-mint">${c.days * 5} ${tr.prayersShort}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const phrases = tr.dhikrs;
+      document.getElementById('dhikrPhrase').textContent = phrases[state.dhikrIdx % phrases.length];
+      document.getElementById('dhikrCount').textContent = state.dhikrCount;
+    }
+
+    function getRitualSvg(kind) {
+      const svgs = {
+        niyyah: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 33C20 33 8 24.8 8 15.2C8 10.8 11.4 7.5 15.4 7.5C17.8 7.5 19.2 8.7 20 10.2C20.8 8.7 22.2 7.5 24.6 7.5C28.6 7.5 32 10.8 32 15.2C32 24.8 20 33 20 33Z" fill="#ffd6e8" stroke="#d84b8a" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M20 13.5L21.3 16.3L24.3 16.7L22.1 18.8L22.7 21.8L20 20.3L17.3 21.8L17.9 18.8L15.7 16.7L18.7 16.3L20 13.5Z" fill="#d84b8a"/>
+        </svg>`,
+        bismillah: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 6C20 6 12 15.5 12 22.5C12 27.2 15.6 31 20 31C24.4 31 28 27.2 28 22.5C28 15.5 20 6 20 6Z" fill="#d8f5ec" stroke="#1f9d72" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16.5 22.5C16.5 24.6 18 26.5 20 26.5" stroke="#1f9d72" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="9.5" cy="11.5" r="1.8" fill="#d84b8a"/>
+          <circle cx="30.5" cy="11.5" r="1.8" fill="#7a5af8"/>
+        </svg>`,
+        cleanse: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 11C13 11 8 17.5 8 22.5C8 26.1 10.3 29 13 29C15.7 29 18 26.1 18 22.5C18 17.5 13 11 13 11Z" fill="#d8f5ec" stroke="#1f9d72" stroke-width="2"/>
+          <path d="M27 11C27 11 22 17.5 22 22.5C22 26.1 24.3 29 27 29C29.7 29 32 26.1 32 22.5C32 17.5 27 11 27 11Z" fill="#ebe6ff" stroke="#7a5af8" stroke-width="2"/>
+          <path d="M16 32.5H24" stroke="#d84b8a" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        wudu: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 14H22C25.3 14 28 16.7 28 20V21" stroke="#7a5af8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M28 24.5C28 24.5 25.5 27.8 25.5 30.2C25.5 31.8 26.6 33 28 33C29.4 33 30.5 31.8 30.5 30.2C30.5 27.8 28 24.5 28 24.5Z" fill="#c9ecff" stroke="#2c82c9" stroke-width="1.8"/>
+          <path d="M10 26.5C12.5 24.5 16.5 24.5 19.5 26.5" stroke="#d84b8a" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        pour_body: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="11.5" r="5" fill="#ffe3f0" stroke="#d84b8a" stroke-width="2.1"/>
+          <path d="M12 24.5C12 20.5 15.6 18 20 18C24.4 18 28 20.5 28 24.5V32H12V24.5Z" fill="#f3eeff" stroke="#7a5af8" stroke-width="2.1" stroke-linejoin="round"/>
+          <path d="M9 12.5L12.5 14.5M31 12.5L27.5 14.5" stroke="#1f9d72" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        hands: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="16" width="9" height="13" rx="4.5" fill="#ffe3f0" stroke="#d84b8a" stroke-width="2"/>
+          <rect x="22" y="16" width="9" height="13" rx="4.5" fill="#dff7ee" stroke="#1f9d72" stroke-width="2"/>
+          <path d="M13.5 8.5V12.5M26.5 8.5V12.5" stroke="#2c82c9" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        mouth_nose: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="11" fill="#fff4f9" stroke="#d84b8a" stroke-width="2"/>
+          <path d="M20 14.5V20.5" stroke="#7a5af8" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M15.5 24.5C17 26.5 23 26.5 24.5 24.5" stroke="#1f9d72" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        face: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20.5" r="10.5" fill="#fff6fa" stroke="#d84b8a" stroke-width="2.1"/>
+          <path d="M11.5 13.5C14.5 10.5 25.5 10.5 28.5 13.5" stroke="#2c82c9" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16.5" cy="19.5" r="1.4" fill="#3b2435"/>
+          <circle cx="23.5" cy="19.5" r="1.4" fill="#3b2435"/>
+        </svg>`,
+        arms: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 27L22 15L29 20" stroke="#7a5af8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 11.5L17.5 13.5M25 11L23.5 14.5" stroke="#1f9d72" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        head: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 23C10 15.5 14.5 11 20 11C25.5 11 30 15.5 30 23" stroke="#d84b8a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13 17.5C16.5 14.5 23.5 14.5 27 17.5" stroke="#2c82c9" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="11" cy="23.5" r="2.2" fill="#ebe6ff" stroke="#7a5af8" stroke-width="1.6"/>
+          <circle cx="29" cy="23.5" r="2.2" fill="#ebe6ff" stroke="#7a5af8" stroke-width="1.6"/>
+        </svg>`,
+        feet: `<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 12V24C14 26.8 16.2 29 19 29H29V25.5H20.5C18.8 25.5 17.5 24.2 17.5 22.5V12H14Z" fill="#dff7ee" stroke="#1f9d72" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M22 13.5V17.5" stroke="#2c82c9" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      };
+      return svgs[kind] || svgs.bismillah;
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderGhusl() {
+      const tr = t();
+      const wrap = document.getElementById('ghuslStepsList');
+      if (wrap && Array.isArray(tr.ghuslSteps)) {
+        wrap.innerHTML = tr.ghuslSteps.map((step) => {
+          const isObj = typeof step === 'object' && step !== null;
+          const badge = isObj ? step.badge : '';
+          const cls = isObj ? (step.cls || '') : '';
+          const icon = isObj ? step.icon : 'bismillah';
+          const text = isObj ? step.text : String(step);
+          const safeTitle = escapeAttr(badge || tr.ghuslTitle || '');
+          const safeText = escapeAttr(text);
+          return `
+            <div class="ritual-step-card ${cls}">
+              <div class="ritual-illus is-clickable" role="button" tabindex="0" aria-label="${safeTitle}" onclick="openRitualActPopup('${safeTitle}', '${safeText}', '${escapeAttr(icon)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRitualActPopup('${safeTitle}', '${safeText}', '${escapeAttr(icon)}');}">${getRitualSvg(icon)}</div>
+              <div class="ritual-step-body">
+                ${badge ? `<div class="ritual-step-num">${badge}</div>` : ''}
+                <div class="ritual-step-text">${text}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const wuduWrap = document.getElementById('wuduStepsList');
+      if (wuduWrap && Array.isArray(tr.wuduSteps)) {
+        wuduWrap.innerHTML = tr.wuduSteps.map((item) => {
+          const safeTitle = escapeAttr(item.title || '');
+          const safeSub = escapeAttr(item.sub || '');
+          return `
+          <div class="wudu-mini-card">
+            <div class="ritual-illus is-clickable" role="button" tabindex="0" aria-label="${safeTitle}" onclick="openRitualActPopup('${safeTitle}', '${safeSub}', '${escapeAttr(item.icon)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRitualActPopup('${safeTitle}', '${safeSub}', '${escapeAttr(item.icon)}');}">${getRitualSvg(item.icon)}</div>
+            <div class="ritual-step-body">
+              <div class="wudu-mini-title">${item.title}</div>
+              <div class="wudu-mini-sub">${item.sub}</div>
+            </div>
+          </div>
+        `;
+        }).join('');
+      }
+    }
+
+    function addDhikr() {
+      state.dhikrCount++;
+      saveState();
+      renderHomeAndStats();
+    }
+    function nextDhikr() {
+      state.dhikrIdx = (state.dhikrIdx + 1) % t().dhikrs.length;
+      saveState();
+      renderHomeAndStats();
+    }
+    function resetDhikr() {
+      state.dhikrCount = 0;
+      saveState();
+      renderHomeAndStats();
+    }
+
+    function adjustManualMadeUp(delta) {
+      state.manualMadeUp = Math.max(0, (state.manualMadeUp || 0) + delta);
+      saveState();
+      renderAll();
+    }
+
+    let isAlertValidated = false;
+
+    function validateAlertSettings() {
+      const leadEl = document.getElementById('notifLeadDays');
+      const endLeadEl = document.getElementById('notifEndLeadDays');
+      state.notifLeadDays = Math.min(7, Math.max(0, parseInt(leadEl && leadEl.textContent, 10) || 0));
+      state.notifEndLeadDays = Math.min(7, Math.max(0, parseInt(endLeadEl && endLeadEl.textContent, 10) || 0));
+      isAlertValidated = true;
+      saveState();
+      renderAll();
+    }
+
+    function saveSettings() {
+      const prevLead = state.notifLeadDays;
+      const prevEnd = state.notifEndLeadDays;
+      state.cycleLen = parseInt(document.getElementById('cycleLen').value, 10) || 28;
+      state.periodLen = parseInt(document.getElementById('periodLen').value, 10) || 6;
+      state.oldQada = Math.max(0, parseInt(document.getElementById('oldQadaInput').value, 10) || 0);
+      const leadEl = document.getElementById('notifLeadDays');
+      if (leadEl) {
+        state.notifLeadDays = Math.min(7, Math.max(0, parseInt(leadEl.textContent, 10) || 0));
+      }
+      const endLeadEl = document.getElementById('notifEndLeadDays');
+      if (endLeadEl) {
+        state.notifEndLeadDays = Math.min(7, Math.max(0, parseInt(endLeadEl.textContent, 10) || 0));
+      }
+      saveState();
+      renderAll();
+
+    }
+
+    function clearAllData() {
+      if (confirm(t().confirmClear)) {
+        const keepLang = state.lang;
+        state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), lang: keepLang };
+        saveState();
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      applyDirectionAndLang();
+      renderStaticTexts();
+      renderHomeAndStats();
+      renderCalendar();
+      renderGhusl();
+    }
+
+    const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
+
+    function triggerChronoAlertPopup() {
+      chronoMsgCursor++;
+      const s = computeStats();
+      const scheduled = buildScheduledAlerts(s);
+      if (scheduled.length > 0) {
+        const combinedHtml = scheduled.map(item =>
+          `<div style="margin-bottom:8px;"><strong>${item.badge}</strong><br/>${item.html}</div>`
+        ).join('');
+        showFloralPopup(t().notifCenterTitle, combinedHtml, false);
+      }
+    }
+
+    initDeco();
+    renderAll();
+
+    // Chrono actif tant que l'application est ouverte : affichage en pop-up toutes les 3 heures
+    setInterval(triggerChronoAlertPopup, THREE_HOURS_MS);
+  </script>
+
+  <!-- Bannière de mise à jour automatique -->
+  <div id="updateBanner" role="status" aria-live="polite">
+    <div class="update-banner-icon">✨</div>
+    <div class="update-banner-body">
+      <div class="update-banner-title" id="updateBannerTitle">Mise à jour disponible</div>
+      <div class="update-banner-notes" id="updateBannerNotes"></div>
+    </div>
+    <div class="update-banner-actions">
+      <a id="updateBannerDownload" class="update-banner-btn" href="#" target="_blank" rel="noopener noreferrer">Télécharger</a>
+      <button type="button" id="updateBannerClose" class="update-banner-close" aria-label="Fermer">&times;</button>
+    </div>
+  </div>
+
+  <script>
+    // --- Vérification silencieuse de mise à jour au lancement ---
+    (function checkAppUpdate() {
+      const banner = document.getElementById('updateBanner');
+      const titleEl = document.getElementById('updateBannerTitle');
+      const notesEl = document.getElementById('updateBannerNotes');
+      const dlEl = document.getElementById('updateBannerDownload');
+      const closeBtn = document.getElementById('updateBannerClose');
+
+      if (!banner || !titleEl || !notesEl || !dlEl || !closeBtn) return;
+
+      closeBtn.addEventListener('click', () => {
+        banner.classList.remove('show');
+      });
+
+      if (!navigator.onLine) return;
+
+      fetch(`${UPDATE_VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' })
+        .then(res => {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then(data => {
+          if (!data || typeof data.versionCode !== 'number') return;
+          if (data.versionCode > CURRENT_VERSION_CODE) {
+            const verLabel = data.version ? ` v${data.version}` : '';
+            titleEl.textContent = `Mise à jour disponible${verLabel}`;
+            notesEl.textContent = data.notes || 'Une nouvelle version est prête à être téléchargée.';
+            dlEl.href = data.apkUrl || '#';
+            banner.classList.add('show');
+          }
+        })
+        .catch(() => {
+          // Erreur réseau ou hors ligne : silence total, aucun pop-up
+        });
+    })();
+
+  </script>
+</body>
+</html>
