@@ -1204,6 +1204,564 @@
       background: rgba(185, 45, 101, 0.08);
     }
 
+  
+    /* --- Bouton Modifier / Enregistrer le calendrier --- */
+    .cal-edit-bar {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 6px;
+    }
+    .cal-edit-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #e6a8c0;
+      background: #fff4f8;
+      color: #8f2d56;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(143, 45, 86, 0.1);
+      transition: all 0.18s ease;
+    }
+    .cal-edit-toggle-btn:hover {
+      background: #ffe6f0;
+    }
+    .cal-edit-toggle-btn.is-editing {
+      background: linear-gradient(135deg, #d84b83, #b92d65);
+      color: #ffffff;
+      border-color: #b92d65;
+      box-shadow: 0 4px 12px rgba(185, 45, 101, 0.25);
+    }
+    #calGrid.cal-locked,
+    #calGrid.cal-locked .cal-day {
+      touch-action: pan-y !important;
+      -webkit-user-select: none;
+    }
+    #calGrid.cal-locked .cal-day {
+      cursor: default;
+      opacity: 0.96;
+    }
+    #brushBar.cal-brushes-locked {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+  
+    /* --- Cycle moyen cliquable + pop-up explicatif + bouton Enregistrer --- */
+    .cycle-help-label {
+      flex: 1 1 170px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-dark, #9e2a5b);
+      text-decoration: underline dotted rgba(185, 45, 101, 0.55);
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .cycle-help-label:hover {
+      color: #c83772;
+    }
+    .settings-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .settings-saved-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1f7a4c;
+      min-height: 1.1em;
+    }
+    #cycleAvgBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(44, 24, 34, 0.52);
+      backdrop-filter: blur(2px);
+    }
+    #cycleAvgBackdrop.open {
+      display: flex;
+    }
+    .cycle-avg-modal {
+      width: 100%;
+      max-width: 390px;
+      background: #fff9fb;
+      border: 1.5px solid #f2bdd0;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 18px 42px rgba(120, 32, 70, 0.25);
+      color: #482133;
+    }
+    .cycle-avg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cycle-avg-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #9e2a5b;
+    }
+    .cycle-avg-close {
+      background: #ffe8f0;
+      border: none;
+      color: #8f2d56;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .cycle-avg-body {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: #552a3d;
+    }
+    .cycle-avg-body p {
+      margin: 0 0 10px;
+    }
+    .cycle-avg-body p:last-child {
+      margin-bottom: 0;
+    }
+
+  
+    /* --- Rubrique Soulagement --- */
+    .relief-subtabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .relief-subtab {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #ecc0d1;
+      background: #fff7fa;
+      color: #8f2d56;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .relief-subtab.active {
+      background: linear-gradient(135deg, #d84b83, #b92d65);
+      color: #ffffff;
+      border-color: #b92d65;
+      box-shadow: 0 4px 12px rgba(185, 45, 101, 0.22);
+    }
+    .relief-panel {
+      display: none;
+    }
+    .relief-panel.active {
+      display: block;
+    }
+    .relief-dua-item {
+      background: #fff9fb;
+      border: 1px solid #f2d4df;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .relief-dua-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #9e2a5b;
+      margin-bottom: 4px;
+    }
+    .relief-dua-text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #4f2538;
+      margin: 0;
+    }
+    .relief-dua-phonetic {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: #7c415a;
+      margin-top: 6px;
+    }
+    .audio-add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #fff7fa;
+      border: 1px dashed #e6a8c0;
+      border-radius: 14px;
+    }
+    .audio-add-form input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #e3b5c7;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: #482133;
+    }
+    .audio-item-card {
+      background: #fff9fb;
+      border: 1px solid #f0cada;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .audio-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .audio-item-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #8f2d56;
+      word-break: break-word;
+    }
+    .audio-item-url {
+      font-size: 0.78rem;
+      color: #87556a;
+      word-break: break-all;
+      margin-top: 2px;
+    }
+    .audio-delete-btn {
+      flex-shrink: 0;
+      background: #ffe6ee;
+      border: 1px solid #f2b7cb;
+      color: #b02857;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .audio-delete-btn:hover {
+      background: #ffd1e0;
+    }
+    .audio-item-card audio {
+      width: 100%;
+      height: 36px;
+      margin-top: 4px;
+    }
+    .audio-empty-note {
+      font-size: 0.88rem;
+      color: #855267;
+      text-align: center;
+      padding: 14px 10px;
+    }
+
+  
+    /* --- Ajustement icônes agrandies & libellés compacts du menu du bas --- */
+    .bottom-nav .nav-btn {
+      padding: 6px 2px !important;
+      font-size: 0.65rem !important;
+      line-height: 1.15 !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bottom-nav .nav-btn .ico {
+      font-size: 1.48rem !important;
+      line-height: 1.15 !important;
+      margin-bottom: 2px !important;
+    }
+    .audio-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .audio-edit-btn {
+      flex-shrink: 0;
+      background: #fff0f6;
+      border: 1px solid #ecc0d1;
+      color: #8f2d56;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .audio-edit-btn:hover {
+      background: #ffe0ec;
+    }
+    .audio-edit-inline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #edd0dc;
+    }
+    .audio-edit-inline input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #e3b5c7;
+      font-size: 0.85rem;
+      background: #ffffff;
+      color: #482133;
+    }
+    .audio-edit-inline-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+  
+    /* --- Lecteur audio rose assorti + bouton Tout écouter --- */
+    .audio-play-all-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .audio-play-all-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d84b83;
+      background: linear-gradient(135deg, #d84b83, #b92d65);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(185, 45, 101, 0.22);
+      transition: all 0.18s ease;
+    }
+    .audio-play-all-btn.is-playing {
+      background: linear-gradient(135deg, #9e2a5b, #7a1d45);
+      border-color: #7a1d45;
+    }
+    .audio-item-card.is-playing-now {
+      border-color: #d84b83;
+      background: #fff0f6;
+      box-shadow: 0 4px 14px rgba(216, 75, 131, 0.18);
+    }
+    .audio-item-card audio {
+      width: 100%;
+      height: 38px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background-color: #ffe6f0;
+      accent-color: #b92d65;
+      color-scheme: light;
+    }
+    .audio-item-card audio::-webkit-media-controls-panel {
+      background-color: #ffe6f0;
+      border-radius: 999px;
+    }
+    .audio-item-card audio::-webkit-media-controls-play-button,
+    .audio-item-card audio::-webkit-media-controls-mute-button {
+      background-color: #f8c6d8;
+      border-radius: 50%;
+    }
+    .audio-item-card audio::-webkit-media-controls-current-time-display,
+    .audio-item-card audio::-webkit-media-controls-time-remaining-display {
+      color: #7d244b;
+      font-weight: 700;
+      text-shadow: none;
+    }
+    .audio-item-card audio::-webkit-media-controls-timeline {
+      accent-color: #b92d65;
+    }
+
+  
+    /* --- Barre de boutons rapides dans Guide --- */
+    .guide-quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .guide-nav-btn {
+      flex: 1 1 auto;
+      min-width: calc(50% - 6px);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #ecc0d1;
+      background: #fff7fa;
+      color: #8f2d56;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .guide-nav-btn.active {
+      background: linear-gradient(135deg, #d84b83, #b92d65);
+      color: #ffffff;
+      border-color: #b92d65;
+      box-shadow: 0 3px 10px rgba(185, 45, 101, 0.2);
+    }
+    .guide-card-hidden {
+      display: none !important;
+    }
+
+  
+    /* --- Sauvegarde Import / Export --- */
+    .backup-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #e7bfd0;
+    }
+    .backup-box-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #8f2d56;
+      margin-bottom: 4px;
+    }
+    .backup-box-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+    .backup-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .backup-actions-row .btn {
+      flex: 1 1 0;
+      width: auto;
+      max-width: none;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+    }
+
+  
+    /* --- Pop-up rose Sauvegarde & Restauration --- */
+    .sakina-backup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(75, 18, 46, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .sakina-backup-backdrop.open {
+      display: flex;
+    }
+    .sakina-backup-modal {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 22px;
+      padding: 20px 18px 16px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.85) 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 18%, rgba(255, 232, 243, 0.95) 0 4px, transparent 5px),
+        radial-gradient(circle at 82% 84%, rgba(255, 255, 255, 0.8) 0 3px, transparent 4px),
+        linear-gradient(160deg, #fff5f9 0%, #ffe3ef 52%, #f8c8de 100%);
+      border: 2px solid #e9a3c4;
+      box-shadow: 0 18px 40px rgba(133, 30, 77, 0.28);
+      color: #6b1d42;
+      overflow: hidden;
+    }
+    .sakina-backup-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-size: 1.05rem;
+      opacity: 0.72;
+    }
+    .sakina-backup-decor span {
+      position: absolute;
+    }
+    .sakina-backup-decor .d1 { top: 8px; left: 12px; }
+    .sakina-backup-decor .d2 { top: 10px; right: 44px; font-size: 0.9rem; }
+    .sakina-backup-decor .d3 { bottom: 10px; left: 14px; font-size: 0.95rem; }
+    .sakina-backup-decor .d4 { bottom: 12px; right: 16px; }
+    .sakina-backup-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #e396ba;
+      background: #fff8fb;
+      color: #8f2d56;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .sakina-backup-title {
+      position: relative;
+      z-index: 1;
+      margin: 0 28px 6px 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #872352;
+      text-align: center;
+    }
+    .sakina-backup-sub {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #7c3556;
+      text-align: center;
+    }
+    .sakina-backup-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sakina-backup-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #df8ab3;
+      background: linear-gradient(135deg, #fff9fc, #ffe5f0);
+      color: #7e1f4c;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .sakina-backup-btn.primary {
+      background: linear-gradient(135deg, #e0558d, #b82b65);
+      color: #ffffff;
+      border-color: #a82259;
+    }
+    .sakina-backup-status {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: #872352;
+      min-height: 18px;
+    }
+
   </style>
 </head>
 <body>
@@ -1472,9 +2030,39 @@
 
         <div class="drag-hint" id="calDragHint">👆 Glissez votre doigt sur plusieurs jours pour les sélectionner rapidement ✨</div>
         <div class="cal-grid-head" id="calWeekdays"></div>
-        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-grid cal-locked" id="calGrid"></div>
+        <div class="cal-edit-bar">
+          <button type="button" id="calEditToggleBtn" class="cal-edit-toggle-btn" onclick="toggleCalEditMode()" aria-pressed="false">✏️ Modifier</button>
+        </div>
         <div class="legend" id="calLegend"></div>
         <div class="month-summary" id="monthSummary"></div>
+      </div>
+    
+      <div class="card">
+        <h2 id="settingsTitle">⚙️ Paramètres & Confidentialité</h2>
+        <div class="form-row">
+          <label for="cycleLen" id="cycleLenLabel" class="cycle-help-label" onclick="openCycleAvgPopup(event)" title="Cliquer pour voir l'explication"></label>
+          <input type="number" id="cycleLen" min="20" max="45" value="28" onchange="saveSettings()" />
+        </div>
+        <div class="form-row">
+          <label for="periodLen" id="periodLenLabel" style="flex:1 1 170px; font-size:0.95rem; font-weight:700;"></label>
+          <input type="number" id="periodLen" min="2" max="15" value="6" onchange="saveSettings()" />
+        </div>
+        <p id="privacyNote" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;"></p>
+        <div class="settings-actions-row">
+          <button id="btnClearData" class="btn btn-soft btn-sm" onclick="clearAllData()">🗑️ Tout effacer</button>
+          <button id="btnSaveSettings" class="btn btn-primary btn-sm" onclick="saveSettingsManual()">💾 Enregistrer</button>
+        </div>
+        <div class="backup-box">
+          <div class="backup-box-title">Sauvegarde et restauration</div>
+          <p class="backup-box-desc">Enregistrez vos données pour les retrouver facilement après une mise à jour ou une réinstallation.</p>
+          <div class="backup-actions-row">
+            <button type="button" id="btnExportData" class="btn btn-soft btn-sm" onclick="openSakinaBackupModal('export')">⬇️ Exporter</button>
+            <button type="button" id="btnImportData" class="btn btn-soft btn-sm" onclick="openSakinaBackupModal('import')">⬆️ Importer</button>
+            <input type="file" id="importSakinaFileInput" accept=".json,application/json,*/*" style="display:none" onchange="handleImportSakinaFile(event)" />
+          </div>
+        </div>
+        <div id="settingsSavedMsg" class="settings-saved-msg" role="status" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1508,7 +2096,16 @@
 
     <!-- GUIDE & FAQ -->
     <section id="tab-guide" class="section">
-      <div class="card">
+
+      <div class="guide-quick-nav" role="tablist" aria-label="Sections du guide">
+        <button type="button" class="guide-nav-btn active" data-guide-target="all" onclick="filterGuideSection('all', this)">✨ Tout</button>
+        <button type="button" class="guide-nav-btn" data-guide-target="ghusl" onclick="filterGuideSection('ghusl', this)">🛁 Grandes ablutions</button>
+        <button type="button" class="guide-nav-btn" data-guide-target="wudu" onclick="filterGuideSection('wudu', this)">💧 Petites ablutions</button>
+        <button type="button" class="guide-nav-btn" data-guide-target="markers" onclick="filterGuideSection('markers', this)">📖 Repères religieux</button>
+        <button type="button" class="guide-nav-btn" data-guide-target="social" onclick="filterGuideSection('social', this)">💐 Règles de la femme</button>
+        <button type="button" class="guide-nav-btn" data-guide-target="faq" onclick="filterGuideSection('faq', this)">❓ FAQ</button>
+      </div>
+<div class="card" id="guide-card-ghusl" data-guide-key="ghusl">
         <h2 id="ghuslTitle">🛁 Rappel des grandes ablutions (ghusl)</h2>
         <p id="ghuslDesc" style="font-size:0.94rem; color:var(--text-muted); margin-bottom:12px;"></p>
         <div class="ritual-steps-list" id="ghuslStepsList"></div>
@@ -1522,20 +2119,31 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="guide-card-wudu" data-guide-key="wudu">
+        <h2 id="wuduTitle">💧 Rappel des petites ablutions (wudû)</h2>
+        <ol class="ritual-list" style="margin:0; padding-left:18px; font-size:0.92rem; line-height:1.55; color:var(--text-main);">
+          <li><strong>Intention (niyyah)</strong> dans le cœur, puis <em>Bismillah</em>.</li>
+          <li><strong>Mains</strong> : laver les deux mains jusqu’aux poignets (3×).</li>
+          <li><strong>Bouche & nez</strong> : rincer la bouche et inspirer/expirer doucement l’eau dans le nez (3×).</li>
+          <li><strong>Visage</strong> : laver l’ensemble du visage, d’une oreille à l’autre et du front au menton (3×).</li>
+          <li><strong>Bras</strong> : laver le bras droit puis le gauche jusqu’aux coudes inclus (3×).</li>
+          <li><strong>Tête & oreilles</strong> : passer les mains mouillées sur la tête (d’avant en arrière puis retour), puis l’intérieur et l’arrière des oreilles.</li>
+          <li><strong>Pieds</strong> : laver le pied droit puis le gauche jusqu’aux chevilles inclus (3×).</li>
+        </ol>
+      </div>
+
+<div class="card" id="guide-card-markers" data-guide-key="markers">
         <h2 id="markersTitle" style="font-size:0.98rem; white-space:nowrap;">📖 Repères religieux pour les femmes</h2>
         <div id="markersList"></div>
       </div>
-
-      <div class="card">
+<div class="card" id="guide-card-social" data-guide-key="social">
         <div class="social-hero" style="margin-bottom:12px;">
           <h2 id="socialTitle">💐 Règles de la femme musulmane (Vie sociale)</h2>
           <p id="socialSubtitle">Repères doux et élégants sur la tenue, la pudeur, le parfum, le maquillage et la vie quotidienne.</p>
         </div>
         <div class="social-grid" id="socialList"></div>
       </div>
-
-      <div class="card">
+<div class="card" id="guide-card-faq" data-guide-key="faq">
         <h2 id="faqTitle">❓ FAQ complète des femmes</h2>
         <p id="faqSubtitle" style="font-size:0.95rem; color:var(--text-muted); margin-bottom:12px;"></p>
 
@@ -1549,24 +2157,80 @@
         <div id="faqList"></div>
       </div>
 
+    </section>
+
+    
+    <!-- SOULAGEMENT -->
+    <section id="tab-relief" class="section">
       <div class="card">
-        <h2 id="settingsTitle">⚙️ Paramètres & Confidentialité</h2>
-        <div class="form-row">
-          <label for="cycleLen" id="cycleLenLabel" style="flex:1 1 170px; font-size:0.95rem; font-weight:700;"></label>
-          <input type="number" id="cycleLen" min="20" max="45" value="28" onchange="saveSettings()" />
+        <h2 id="reliefTitle">🤲 Soulagement & Apaisement</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-top:-4px;">
+          Invocations courtes et flux audio externes pour accompagner les moments de douleur ou de fatigue.
+        </p>
+
+        <div class="relief-subtabs" role="tablist">
+          <button type="button" class="relief-subtab active" id="reliefTabDuaBtn" onclick="switchReliefSubtab('dua')">🤲 Douaa & Invocations</button>
+          <button type="button" class="relief-subtab" id="reliefTabAudioBtn" onclick="switchReliefSubtab('audio')">🎵 Sons doux (Audio)</button>
         </div>
-        <div class="form-row">
-          <label for="periodLen" id="periodLenLabel" style="flex:1 1 170px; font-size:0.95rem; font-weight:700;"></label>
-          <input type="number" id="periodLen" min="2" max="15" value="6" onchange="saveSettings()" />
+
+        <!-- Sous-rubrique 1 : Douaa & Invocations -->
+        <div id="reliefPanelDua" class="relief-panel active">
+          <div class="relief-dua-item">
+            <div class="relief-dua-title">1. Sourates courtes apaisantes</div>
+            <p class="relief-dua-text">
+              <strong>Al-Ikhlas (112)</strong>, <strong>Al-Falaq (113)</strong> et <strong>An-Naas (114)</strong> — à écouter ou réciter de mémoire dans le calme avant de dormir.
+            </p>
+          </div>
+          <div class="relief-dua-item">
+            <div class="relief-dua-title">2. Ayat al-Kursi & fin d’Al-Baqarah</div>
+            <p class="relief-dua-text">
+              <strong>Ayat al-Kursi (2:255)</strong> et les deux derniers versets de <strong>Sourate Al-Baqarah (2:285–286)</strong> pour retrouver sérénité et mesure.
+            </p>
+          </div>
+          <div class="relief-dua-item">
+            <div class="relief-dua-title">3. Invocation contre la douleur</div>
+            <p class="relief-dua-text">
+              Poser la main sur la zone douloureuse, dire <strong>Bismillah</strong> (3×), puis répéter 7× :
+            </p>
+            <div class="relief-dua-phonetic">
+              « A'udhu bi'izzatillahi wa qudratihi min sharri ma ajidu wa uhadhiru. »
+            </div>
+          </div>
+          <div class="relief-dua-item">
+            <div class="relief-dua-title">4. Invocation d’allègement et de guérison</div>
+            <p class="relief-dua-text">
+              Ô Allah, Seigneur des gens, dissipe le mal et guéris ; Tu es le Guérisseur, il n’y a de guérison que la Tienne.
+            </p>
+            <div class="relief-dua-phonetic">
+              « Allahumma rabban-nasi, adhhibil-ba'sa, washfi, antash-shafi, la shifa'a illa shifa'uka, shifa'an la yughadiru saqaman. »
+            </div>
+          </div>
+          <div class="relief-dua-item">
+            <div class="relief-dua-title">5. Dhikr lent du coucher</div>
+            <p class="relief-dua-text">
+              <em>SubhanAllah</em> (33×) • <em>Alhamdulillah</em> (33×) • <em>Allahu Akbar</em> (34×) avec une respiration lente.
+            </p>
+          </div>
         </div>
-        <p id="privacyNote" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;"></p>
-        <button id="btnClearData" class="btn btn-soft btn-sm" onclick="clearAllData()">🗑️ Tout effacer</button>
+
+        <!-- Sous-rubrique 2 : Sons doux / Flux externes MP3 & audio -->
+        <div id="reliefPanelAudio" class="relief-panel">
+          <div class="audio-add-form">
+            <input type="text" id="reliefAudioTitleInput" placeholder="Titre (ex. Doua douce, Nasheed sans musique...)" />
+            <input type="url" id="reliefAudioUrlInput" placeholder="Lien externe MP3 / Opus / OGG (https://...)" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="addReliefAudioLink()">➕ Ajouter ce lien audio</button>
+          </div>
+          <div class="audio-play-all-bar">
+            <button type="button" id="reliefPlayAllBtn" class="audio-play-all-btn" onclick="togglePlayAllReliefAudio()">▶️ Tout écouter</button>
+          </div>
+          <div id="reliefAudioList"></div>
+        </div>
       </div>
     </section>
 
     <footer class="app-footer" id="appFooter">
-      <div>Sakina • 1.1.63</div>
-      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.63" aria-label="Envoyer un e-mail à propos de l'application Sakina" title="Envoyer un e-mail à propos de l'application Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
+      <div>Sakina • 1.1.66</div>
+      <a class="footer-contact-link" id="footerContactLink" href="mailto:mybestapp@gmail.com?subject=Sakina%20-%20%C3%80%20propos%20de%20l%27application%20Sakina%201.1.66" aria-label="Envoyer un e-mail à propos de l'application Sakina" title="Envoyer un e-mail à propos de l'application Sakina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h6.5"/><path d="m3 7 9 6 9-6"/><path d="m18.5 13.5 2 2-5.5 5.5-2.5.5.5-2.5 5.5-5.5Z"/></svg></a>
     </footer>
   </div>
 
@@ -1576,19 +2240,22 @@
       <span class="ico">🏡</span><span id="navHome">Accueil</span>
     </button>
     <button class="nav-btn" data-tab="tab-cal" onclick="switchTab('tab-cal', this)">
-      <span class="ico">📅</span><span id="navCal">Calendrier</span>
+      <span class="ico">📅</span><span id="navCal">Agenda</span>
     </button>
     <button class="nav-btn" data-tab="tab-qada" onclick="switchTab('tab-qada', this)">
-      <span class="ico">🌙</span><span id="navQada">Jeûne & Qada</span>
+      <span class="ico">🌙</span><span id="navQada">Jeûne</span>
     </button>
     <button class="nav-btn" data-tab="tab-guide" onclick="switchTab('tab-guide', this)">
-      <span class="ico">📖</span><span id="navGuide">Guide & FAQ</span>
+      <span class="ico">📖</span><span id="navGuide">Guide</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-relief" onclick="switchTab('tab-relief', this)">
+      <span class="ico">🤲</span><span id="navRelief">Calme</span>
     </button>
   </nav>
 
   <script>
     // --- Configuration mise à jour automatique ---
-    const CURRENT_VERSION_CODE = 1;
+    const CURRENT_VERSION_CODE = 4;
     const UPDATE_VERSION_URL = "https://mon-site.pages.dev/version.json";
 
     const STORAGE_KEY = 'sakinah_app_data_v19';
@@ -1615,9 +2282,9 @@
         title: '🌸 Sakinah ✨',
         subtitle: 'Votre compagnon doux et privé pour suivre votre cycle, vos prières et vos jeûnes 🌙💖',
         navHome: 'Accueil',
-        navCal: 'Calendrier',
-        navQada: 'Jeûne & Qada',
-        navGuide: 'Guide & FAQ',
+        navCal: 'Agenda',
+        navQada: 'Jeûne',
+        navGuide: 'Guide',
         socialTitle: '💐 Règles de la femme musulmane (Vie sociale)',
         socialSubtitle: 'Repères doux et élégants sur la tenue, la pudeur, le parfum, le maquillage et la vie quotidienne.',
         socialItems: [
@@ -1830,7 +2497,7 @@
         navHome: 'Home',
         navCal: 'Calendar',
         navQada: 'Fasting & Qada',
-        navGuide: 'Guide & FAQ',
+        navGuide: 'Guide',
         socialTitle: '💐 Etiquette of the Muslim Woman (Social Life)',
         socialSubtitle: 'Gentle guidance on modest dress, perfume, makeup, and everyday social conduct.',
         socialItems: [
@@ -2645,7 +3312,37 @@
       return (cell && cell.closest('#calGrid')) ? cell : null;
     }
 
+    let isCalEditing = false;
+
+    function syncCalEditUi() {
+      const grid = document.getElementById('calGrid');
+      const brushBar = document.getElementById('brushBar');
+      const btn = document.getElementById('calEditToggleBtn');
+      if (grid) grid.classList.toggle('cal-locked', !isCalEditing);
+      if (brushBar) brushBar.classList.toggle('cal-brushes-locked', !isCalEditing);
+      if (btn) {
+        btn.classList.toggle('is-editing', isCalEditing);
+        btn.setAttribute('aria-pressed', isCalEditing ? 'true' : 'false');
+        btn.textContent = isCalEditing ? '💾 Enregistrer' : '✏️ Modifier';
+      }
+    }
+
+    function toggleCalEditMode() {
+      if (isCalEditing) {
+        isCalEditing = false;
+        isDraggingCal = false;
+        dragVisitedKeys.clear();
+        document.querySelectorAll('.cal-day.dragging').forEach(c => c.classList.remove('dragging'));
+        if (typeof saveState === 'function') saveState();
+        if (typeof renderAll === 'function') renderAll();
+      } else {
+        isCalEditing = true;
+      }
+      syncCalEditUi();
+    }
+
     function startCalDrag(e) {
+      if (!isCalEditing) return;
       if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
       const cell = e.target && e.target.closest ? e.target.closest('.cal-day[data-key]') : null;
       if (!cell || !cell.closest('#calGrid')) return;
@@ -3437,5 +4134,543 @@
     })();
 
   </script>
+
+    <script>
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncCalEditUi);
+      } else {
+        syncCalEditUi();
+      }
+    </script>
+
+  <!-- Pop-up explicatif : Cycle moyen -->
+  <div id="cycleAvgBackdrop" role="dialog" aria-modal="true" aria-labelledby="cycleAvgTitle" onclick="if(event.target===this)closeCycleAvgPopup()">
+    <div class="cycle-avg-modal">
+      <div class="cycle-avg-head">
+        <h3 id="cycleAvgTitle">Cycle moyen</h3>
+        <button type="button" class="cycle-avg-close" aria-label="Fermer" onclick="closeCycleAvgPopup()">&times;</button>
+      </div>
+      <div class="cycle-avg-body" id="cycleAvgBody">
+        <p>Le <strong>cycle moyen</strong> correspond au nombre de jours entre le <strong>1er jour des règles</strong> d’un cycle et le <strong>1er jour des règles</strong> du cycle suivant (souvent autour de 28 jours).</p>
+        <p>Ce n’est <strong>pas</strong> le nombre de jours sans règles ni la fin des menstrues : il sert uniquement à estimer la date probable du prochain cycle.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openCycleAvgPopup(ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      const bd = document.getElementById('cycleAvgBackdrop');
+      if (bd) bd.classList.add('open');
+    }
+    function closeCycleAvgPopup() {
+      const bd = document.getElementById('cycleAvgBackdrop');
+      if (bd) bd.classList.remove('open');
+    }
+    function saveSettingsManual() {
+      if (typeof saveSettings === 'function') saveSettings();
+      const msg = document.getElementById('settingsSavedMsg');
+      if (msg) {
+        msg.textContent = '✅ Paramètres enregistrés';
+        clearTimeout(window._settingsSavedTimer);
+        window._settingsSavedTimer = setTimeout(() => { msg.textContent = ''; }, 2400);
+      }
+    }
+  </script>
+
+  <script>
+    const RELIEF_AUDIO_STORAGE_KEY = 'sakina_relief_audio_links_v3';
+
+    const DEFAULT_RELIEF_AUDIO_LINKS = [
+      {
+        title: "🤲 Sourate Al-Ikhlas (112) — Apaisement",
+        url: "https://server8.mp3quran.net/afs/112.mp3"
+      },
+      {
+        title: "🌙 Sourate Al-Falaq (113) — Protection",
+        url: "https://server8.mp3quran.net/afs/113.mp3"
+      },
+      {
+        title: "✨ Sourate An-Naas (114) — Sérénité",
+        url: "https://server8.mp3quran.net/afs/114.mp3"
+      },
+      {
+        title: "📖 Sourate Al-Fatiha (1) — Ouverture & calme",
+        url: "https://server8.mp3quran.net/afs/001.mp3"
+      }
+    ];
+
+    let editingReliefAudioIndex = null;
+    let isPlayingAllMode = false;
+    let currentPlayingAllIndex = -1;
+
+    function syncPlayAllBtn() {
+      const btn = document.getElementById('reliefPlayAllBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-playing', isPlayingAllMode);
+      btn.textContent = isPlayingAllMode ? '⏸️ Arrêter la lecture' : '▶️ Tout écouter';
+    }
+
+    function togglePlayAllReliefAudio() {
+      const audios = Array.from(document.querySelectorAll('#reliefAudioList audio'));
+      if (audios.length === 0) return;
+
+      if (isPlayingAllMode) {
+        isPlayingAllMode = false;
+        audios.forEach(a => { if (!a.paused) a.pause(); });
+        document.querySelectorAll('#reliefAudioList .audio-item-card').forEach(c => c.classList.remove('is-playing-now'));
+        syncPlayAllBtn();
+        return;
+      }
+
+      isPlayingAllMode = true;
+      syncPlayAllBtn();
+      const startIdx = (currentPlayingAllIndex >= 0 && currentPlayingAllIndex < audios.length) ? currentPlayingAllIndex : 0;
+      audios[startIdx].play().catch(() => {
+        isPlayingAllMode = false;
+        syncPlayAllBtn();
+      });
+    }
+
+    function loadReliefAudioLinks() {
+      try {
+        const raw = localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      // Premier lancement : pré-remplir avec les liens par défaut
+      return DEFAULT_RELIEF_AUDIO_LINKS.map(item => ({ ...item }));
+    }
+
+    function saveReliefAudioLinks(list) {
+      try {
+        localStorage.setItem(RELIEF_AUDIO_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function switchReliefSubtab(tab) {
+      const isDua = tab === 'dua';
+      const duaBtn = document.getElementById('reliefTabDuaBtn');
+      const audioBtn = document.getElementById('reliefTabAudioBtn');
+      const duaPanel = document.getElementById('reliefPanelDua');
+      const audioPanel = document.getElementById('reliefPanelAudio');
+      if (duaBtn) duaBtn.classList.toggle('active', isDua);
+      if (audioBtn) audioBtn.classList.toggle('active', !isDua);
+      if (duaPanel) duaPanel.classList.toggle('active', isDua);
+      if (audioPanel) audioPanel.classList.toggle('active', !isDua);
+      if (!isDua) renderReliefAudioList();
+    }
+
+    function renderReliefAudioList() {
+      const container = document.getElementById('reliefAudioList');
+      if (!container) return;
+      const list = loadReliefAudioLinks();
+      container.innerHTML = '';
+
+      if (list.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'audio-empty-note';
+        empty.textContent = 'Aucun lien audio. Collez une URL externe (MP3, Opus, OGG) ci-dessus pour l’écouter ici.';
+        container.appendChild(empty);
+        return;
+      }
+
+      list.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'audio-item-card';
+
+        const head = document.createElement('div');
+        head.className = 'audio-item-head';
+
+        const info = document.createElement('div');
+        info.style.minWidth = '0';
+        const titleEl = document.createElement('div');
+        titleEl.className = 'audio-item-title';
+        titleEl.textContent = item.title || 'Audio apaisant';
+        info.appendChild(titleEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'audio-item-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'audio-edit-btn';
+        editBtn.textContent = editingReliefAudioIndex === index ? 'Annuler' : '✏️ Modifier';
+        editBtn.onclick = () => {
+          editingReliefAudioIndex = editingReliefAudioIndex === index ? null : index;
+          renderReliefAudioList();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'audio-delete-btn';
+        delBtn.textContent = '🗑️';
+        delBtn.setAttribute('aria-label', 'Supprimer');
+        delBtn.title = 'Supprimer';
+        delBtn.onclick = () => deleteReliefAudioLink(index);
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        head.appendChild(info);
+        head.appendChild(actions);
+
+        const audioEl = document.createElement('audio');
+        audioEl.controls = true;
+        audioEl.preload = 'none';
+        audioEl.src = item.url;
+        audioEl.dataset.index = String(index);
+        audioEl.addEventListener('play', () => {
+          document.querySelectorAll('#reliefAudioList audio').forEach(a => {
+            if (a !== audioEl && !a.paused) a.pause();
+          });
+          document.querySelectorAll('#reliefAudioList .audio-item-card').forEach((c, i) => {
+            c.classList.toggle('is-playing-now', i === index);
+          });
+          currentPlayingAllIndex = index;
+          syncPlayAllBtn();
+        });
+        audioEl.addEventListener('ended', () => {
+          if (isPlayingAllMode) {
+            const audios = Array.from(document.querySelectorAll('#reliefAudioList audio'));
+            const next = audios[index + 1];
+            if (next) {
+              next.play().catch(() => {
+                isPlayingAllMode = false;
+                syncPlayAllBtn();
+              });
+            } else {
+              isPlayingAllMode = false;
+              currentPlayingAllIndex = -1;
+              document.querySelectorAll('#reliefAudioList .audio-item-card').forEach(c => c.classList.remove('is-playing-now'));
+              syncPlayAllBtn();
+            }
+          } else {
+            document.querySelectorAll('#reliefAudioList .audio-item-card').forEach(c => c.classList.remove('is-playing-now'));
+            syncPlayAllBtn();
+          }
+        });
+
+        card.appendChild(head);
+        card.appendChild(audioEl);
+
+        if (editingReliefAudioIndex === index) {
+          const editBox = document.createElement('div');
+          editBox.className = 'audio-edit-inline';
+
+          const tInput = document.createElement('input');
+          tInput.type = 'text';
+          tInput.value = item.title || '';
+          tInput.placeholder = 'Titre du son';
+
+          const uInput = document.createElement('input');
+          uInput.type = 'url';
+          uInput.value = item.url || '';
+          uInput.placeholder = 'https://...';
+
+          const btnRow = document.createElement('div');
+          btnRow.className = 'audio-edit-inline-actions';
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'btn btn-primary btn-sm';
+          saveBtn.textContent = '💾 Enregistrer';
+          saveBtn.onclick = () => updateReliefAudioLink(index, tInput.value, uInput.value);
+
+          btnRow.appendChild(saveBtn);
+          editBox.appendChild(tInput);
+          editBox.appendChild(uInput);
+          editBox.appendChild(btnRow);
+          card.appendChild(editBox);
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    function addReliefAudioLink() {
+      const titleInput = document.getElementById('reliefAudioTitleInput');
+      const urlInput = document.getElementById('reliefAudioUrlInput');
+      if (!urlInput) return;
+      const url = urlInput.value.trim();
+      const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : 'Audio apaisant';
+      if (!url || !/^https?:\/\//i.test(url)) {
+        urlInput.focus();
+        return;
+      }
+      const list = loadReliefAudioLinks();
+      list.push({ title, url });
+      saveReliefAudioLinks(list);
+      if (titleInput) titleInput.value = '';
+      urlInput.value = '';
+      renderReliefAudioList();
+    }
+
+    function updateReliefAudioLink(index, newTitle, newUrl) {
+      const url = (newUrl || '').trim();
+      if (!url || !/^https?:\/\//i.test(url)) return;
+      const title = (newTitle || '').trim() || 'Audio apaisant';
+      const list = loadReliefAudioLinks();
+      if (!list[index]) return;
+      list[index] = { title, url };
+      saveReliefAudioLinks(list);
+      editingReliefAudioIndex = null;
+      renderReliefAudioList();
+    }
+
+    function deleteReliefAudioLink(index) {
+      const list = loadReliefAudioLinks();
+      list.splice(index, 1);
+      saveReliefAudioLinks(list);
+      if (editingReliefAudioIndex === index) editingReliefAudioIndex = null;
+      renderReliefAudioList();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderReliefAudioList);
+    } else {
+      renderReliefAudioList();
+    }
+  </script>
+
+
+  <script>
+    function filterGuideSection(key, btn) {
+      const section = document.getElementById('tab-guide');
+      if (!section) return;
+      section.querySelectorAll('.guide-nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const cards = section.querySelectorAll('.card[data-guide-key]');
+      cards.forEach(card => {
+        const k = card.getAttribute('data-guide-key');
+        const show = (key === 'all' || k === key);
+        card.classList.toggle('guide-card-hidden', !show);
+      });
+    }
+  </script>
+
+
+  <script>
+    function showBackupStatus(msg, isError) {
+      const el = document.getElementById('settingsSavedMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isError ? '#b42318' : '';
+      el.classList.add('show');
+      setTimeout(() => { el.classList.remove('show'); }, 4000);
+    }
+
+    async function exportAllSakinaData() {
+      try {
+        const mainDataRaw = typeof STORAGE_KEY !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+        const audioDataRaw = typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY) : null;
+
+        const payload = {
+          app: 'Sakina',
+          version: '1.1.66',
+          exportedAt: new Date().toISOString(),
+          storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
+          mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
+          reliefAudioKey: typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? RELIEF_AUDIO_STORAGE_KEY : null,
+          reliefAudioLinks: audioDataRaw ? JSON.parse(audioDataRaw) : null
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const filename = `sakina-sauvegarde-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+
+        if (window.showSaveFilePicker) {
+          try {
+            const handle = await window.showSaveFilePicker({
+              suggestedName: filename,
+              types: [{
+                description: 'Sauvegarde Sakina',
+                accept: { 'application/json': ['.json'] }
+              }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            showBackupStatus('✅ Sauvegarde enregistrée.', false);
+            return;
+          } catch (pickerErr) {
+            if (pickerErr && pickerErr.name === 'AbortError') {
+              showBackupStatus('Enregistrement annulé.', false);
+              return;
+            }
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showBackupStatus('✅ Sauvegarde exportée dans Téléchargements.', false);
+      } catch (e) {
+        showBackupStatus('❌ Erreur lors de l’export.', true);
+      }
+    }
+
+    function triggerImportSakinaData() {
+      const input = document.getElementById('importSakinaFileInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleImportSakinaFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || typeof data !== 'object' || data.app !== 'Sakina') {
+            showBackupStatus('❌ Fichier de sauvegarde Sakina invalide.', true);
+            return;
+          }
+          if (data.mainData !== undefined && data.mainData !== null && typeof STORAGE_KEY !== 'undefined') {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.mainData));
+          }
+          if (data.reliefAudioLinks !== undefined && data.reliefAudioLinks !== null && typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined') {
+            localStorage.setItem(RELIEF_AUDIO_STORAGE_KEY, JSON.stringify(data.reliefAudioLinks));
+          }
+          showBackupStatus('✅ Données restaurées ! Rechargement…', false);
+          setTimeout(() => { window.location.reload(); }, 900);
+        } catch (err) {
+          showBackupStatus('❌ Impossible de lire ce fichier JSON.', true);
+        }
+      };
+      reader.onerror = function() {
+        showBackupStatus('❌ Erreur de lecture du fichier.', true);
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+  </script>
+
+
+  <div id="sakinaBackupBackdrop" class="sakina-backup-backdrop" role="dialog" aria-modal="true" aria-labelledby="sakinaBackupTitle" onclick="if(event.target===this)closeSakinaBackupModal()">
+    <div class="sakina-backup-modal">
+      <div class="sakina-backup-decor" aria-hidden="true">
+        <span class="d1">🌸</span>
+        <span class="d2">✨</span>
+        <span class="d3">⭐</span>
+        <span class="d4">🌷</span>
+      </div>
+      <button type="button" class="sakina-backup-close" aria-label="Fermer" onclick="closeSakinaBackupModal()">✕</button>
+      <h3 id="sakinaBackupTitle" class="sakina-backup-title">🌸 Sauvegarde &amp; Restauration ✨</h3>
+      <p id="sakinaBackupSub" class="sakina-backup-sub">Choisissez comment enregistrer ou réinjecter vos données en toute douceur.</p>
+      <div id="sakinaBackupExportActions" class="sakina-backup-actions">
+        <button type="button" class="sakina-backup-btn primary" onclick="shareOrSaveSakinaBackup()">📤 Partager (WhatsApp, Telegram, Drive…)</button>
+        <button type="button" class="sakina-backup-btn" onclick="exportAllSakinaData()">⬇️ Télécharger sur l’appareil</button>
+      </div>
+      <div id="sakinaBackupImportActions" class="sakina-backup-actions" style="display:none;">
+        <button type="button" class="sakina-backup-btn primary" onclick="triggerImportSakinaData()">⬆️ Choisir un fichier de sauvegarde</button>
+      </div>
+      <div id="sakinaBackupStatus" class="sakina-backup-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    function openSakinaBackupModal(mode) {
+      const backdrop = document.getElementById('sakinaBackupBackdrop');
+      const expBox = document.getElementById('sakinaBackupExportActions');
+      const impBox = document.getElementById('sakinaBackupImportActions');
+      const sub = document.getElementById('sakinaBackupSub');
+      const status = document.getElementById('sakinaBackupStatus');
+      if (status) status.textContent = '';
+      if (mode === 'import') {
+        if (expBox) expBox.style.display = 'none';
+        if (impBox) impBox.style.display = 'flex';
+        if (sub) sub.textContent = 'Sélectionnez votre sauvegarde enregistrée sur le téléphone ou dans Drive.';
+      } else {
+        if (expBox) expBox.style.display = 'flex';
+        if (impBox) impBox.style.display = 'none';
+        if (sub) sub.textContent = 'Envoyez vers Drive / un dossier choisi ou téléchargez sur l’appareil.';
+      }
+      if (backdrop) backdrop.classList.add('open');
+    }
+
+    function closeSakinaBackupModal() {
+      const backdrop = document.getElementById('sakinaBackupBackdrop');
+      if (backdrop) backdrop.classList.remove('open');
+    }
+
+    function buildSakinaBackupPayload() {
+      const mainDataRaw = typeof STORAGE_KEY !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+      const audioDataRaw = typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? localStorage.getItem(RELIEF_AUDIO_STORAGE_KEY) : null;
+      const payload = {
+        app: 'Sakina',
+        version: '1.1.66',
+        exportedAt: new Date().toISOString(),
+        storageKey: typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : null,
+        mainData: mainDataRaw ? JSON.parse(mainDataRaw) : null,
+        reliefAudioKey: typeof RELIEF_AUDIO_STORAGE_KEY !== 'undefined' ? RELIEF_AUDIO_STORAGE_KEY : null,
+        reliefAudioLinks: audioDataRaw ? JSON.parse(audioDataRaw) : null
+      };
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const filename = `sakina-sauvegarde-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+      return { jsonStr: JSON.stringify(payload, null, 2), filename };
+    }
+
+    async function shareOrSaveSakinaBackup() {
+      const statusEl = document.getElementById('sakinaBackupStatus');
+      try {
+        const { jsonStr, filename } = buildSakinaBackupPayload();
+
+        if (navigator.share && typeof File !== 'undefined') {
+          const fileBlob = new Blob([jsonStr], { type: 'application/octet-stream' });
+          const file = new File([fileBlob], filename, { type: 'application/octet-stream' });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: 'Sauvegarde Sakina',
+              text: 'Sauvegarde de l’application Sakina',
+              files: [file]
+            });
+            if (statusEl) statusEl.textContent = '🌸 Partage terminé.';
+            showBackupStatus('🌸 Sauvegarde partagée.', false);
+            return;
+          }
+        }
+
+        if (navigator.share) {
+          await navigator.share({
+            title: 'Sauvegarde Sakina',
+            text: jsonStr
+          });
+          if (statusEl) statusEl.textContent = '🌸 Texte de sauvegarde partagé.';
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonStr);
+          if (statusEl) statusEl.textContent = '📋 Sauvegarde copiée dans le presse-papiers.';
+          return;
+        }
+
+        if (statusEl) statusEl.textContent = '⚠️ Partage non disponible ici. Utilisez « Télécharger sur l’appareil ».';
+      } catch (e) {
+        if (e && e.name === 'AbortError') {
+          if (statusEl) statusEl.textContent = 'Partage annulé.';
+          return;
+        }
+        if (statusEl) statusEl.textContent = '⚠️ Impossible d’ouvrir le menu de partage sur cet appareil.';
+      }
+    }
+  </script>
+
 </body>
 </html>
